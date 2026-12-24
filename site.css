@@ -95,7 +95,7 @@ nav [aria-current]::after {
   border-radius: 50%; overflow: hidden; background: #e7f2f7;
   box-shadow: 0 0 0 4px #fff, 0 1px 10px #13244228;
 }
-.portrait img { width: 141%; max-width: none; transform: translateX(-2%); }
+.portrait img { width: 108%; max-width: none; transform: translateY(-13%); }
 .profile h1 { display: flex; flex-direction: column; gap: 9px; font-family: var(--serif); }
 .profile [lang="zh-CN"] { font-size: clamp(42px, 3.7vw, 54px); letter-spacing: .09em; line-height: 1.2; }
 .profile [lang="en"] { font: italic 28px/1.18 Georgia, "Times New Roman", serif; color: var(--green); }
