@@ -3,163 +3,248 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>陈凯伟 | Kaiwei Chen · 浙江大学</title>
-  <meta name="description" content="浙江大学陈凯伟的个人主页。Kaiwei Chen, PhD student at Zhejiang University. Computer vision, embodied intelligence and Physical AI.">
+  <title>陈凯伟 · Kaiwei Chen | 浙江大学</title>
+  <meta name="description" content="浙江大学控制科学与工程学院博士生陈凯伟。Kaiwei Chen, PhD student at Zhejiang University. Computer vision, embodied intelligence and Physical AI.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="陈凯伟 · Kaiwei Chen | 浙江大学">
+  <meta property="og:description" content="浙江大学控制科学与工程学院博士生陈凯伟。Kaiwei Chen, PhD student at Zhejiang University. Computer vision, embodied intelligence and Physical AI.">
+  <meta property="og:url" content="https://kszg-11.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kszg-11.github.io/assets/lake-1220.webp">
+  <link rel="canonical" href="https://kszg-11.github.io/">
   <link rel="icon" href="assets/swallow.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/serif-sc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=2">
-  <script src="site.js"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const params = new URLSearchParams(location.search);
+      const lang = params.get('lang');
+      let language, theme;
+      try {
+        language = localStorage.getItem('language');
+        theme = localStorage.getItem('kaiwei-theme');
+      } catch {}
+      if (lang === 'en' || (lang !== 'zh' && language === 'en')) root.lang = 'en';
+      if (['light', 'dark'].includes(params.get('theme'))) theme = params.get('theme');
+      if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body id="top" class="academic">
+  <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
   <header class="masthead">
     <div class="wrap bar">
-      <a class="identity" href="index.html" data-local><img src="assets/swallow.svg" alt="" width="40" height="36">Kaiwei Chen</a>
-      <nav>
-        <a href="index.html" data-local aria-current="page"><span class="zh">学术</span><span class="en" lang="en">Research</span></a>
+      <a class="identity" href="#top"><img src="assets/swallow.svg" alt="" width="36" height="31"><span>Kaiwei Chen</span></a>
+      <nav aria-label="主导航" data-label="Main">
+        <details class="chapters">
+          <summary><span class="zh">学术</span><span class="en" lang="en">Research</span><svg class="icon i-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="chapter-links">
+            <a href="#top"><span class="zh">个人简介</span><span class="en" lang="en">Profile</span></a>
+            <a href="#papers"><span class="zh">学术论文</span><span class="en" lang="en">Publications</span></a>
+            <a href="#education"><span class="zh">教育背景</span><span class="en" lang="en">Education</span></a>
+            <a href="#projects"><span class="zh">项目经历</span><span class="en" lang="en">Projects</span></a>
+            <a href="#awards"><span class="zh">荣誉与奖励</span><span class="en" lang="en">Honors &amp; awards</span></a>
+          </div>
+        </details>
         <a href="life.html" data-local><span class="zh">生活</span><span class="en" lang="en">Life</span></a>
+        <a class="language" href="?lang=en" hreflang="en"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="zh" lang="en"><span class="long">English</span><span class="short" aria-label="English">EN</span></span><span class="en" lang="zh-CN">中文</span></a>
+        <button class="appearance" type="button" aria-label="切换至深色外观" hidden>
+          <svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 13.8A9.6 9.6 0 0 1 10.2 2.5a9.6 9.6 0 1 0 11.3 11.3Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.25 4.25l1.5 1.5m12.5 12.5 1.5 1.5m0-15.5-1.5 1.5m-12.5 12.5-1.5 1.5"/></svg>
+        </button>
       </nav>
-      <a class="language" href="?lang=en"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="zh" lang="en">English</span><span class="en" lang="zh-CN">中文</span></a>
     </div>
   </header>
-  <main>
-    <div class="hero">
-      <img class="landscape" src="assets/west-lake.webp" alt="" fetchpriority="high" width="1774" height="887">
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
       <div class="wrap">
         <div class="intro">
           <div class="profile">
-            <div class="portrait"><img src="assets/kaiwei.jpg?v=2" width="1280" height="1706" alt="陈凯伟 Kaiwei Chen"></div>
-            <h1><span lang="zh-CN">陈凯伟</span><span lang="en">Kaiwei Chen</span></h1>
+            <div class="portrait"><img src="assets/portrait-360.webp" alt="" width="360" height="480"></div>
+            <h1 id="name"><span lang="zh-CN">陈凯伟</span><span lang="en">Kaiwei Chen</span></h1>
           </div>
           <div class="bio">
-            <p class="zh">我是<strong>浙江大学</strong>控制科学与工程学院的博士生。<br class="wide">研究方向包括计算机视觉、具身智能与 Physical AI。</p>
+            <p class="zh">我是<strong>浙江大学</strong>控制科学与工程学院的博士生，<br>关注计算机视觉、具身智能与 <span lang="en">Physical AI</span>。</p>
             <p class="en" lang="en">I’m a PhD student in Control Science and Engineering at <strong>Zhejiang University</strong>. I work on computer vision, embodied intelligence and Physical AI.</p>
           </div>
           <div class="contact">
-            <a href="mailto:12632067@zju.edu.cn"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.7"/><path d="m3.2 6.5 7.4 5.6a2.3 2.3 0 0 0 2.8 0l7.4-5.6"/></svg>12632067@zju.edu.cn</a>
-            <a href="https://github.com/KSZG-11" target="_blank" rel="noopener noreferrer"><svg class="icon i-github" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.27 3.37.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.09 0 0 .98-.31 3.19 1.2a11.1 11.1 0 0 1 5.81 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.09.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub<svg class="icon i-external" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
+            <div class="mail">
+              <a href="mailto:12632067@zju.edu.cn"><svg class="icon i-mail" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.7"/><path d="m3.2 6.5 7.4 5.6a2.3 2.3 0 0 0 2.8 0l7.4-5.6"/></svg>12632067@zju.edu.cn</a>
+              <button class="copy-mail" type="button" aria-label="复制邮箱地址" data-label="Copy email address" hidden>
+                <svg class="icon i-copy" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2h1"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+                <span class="hint" role="status"></span>
+              </button>
+            </div>
+            <a href="https://github.com/KSZG-11" class="github" target="_blank" rel="noopener noreferrer"><svg class="icon i-github" aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.27 3.37.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.09 0 0 .98-.31 3.19 1.2a11.1 11.1 0 0 1 5.81 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.09.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span><svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
           </div>
         </div>
       </div>
-    </div>
+      <picture class="scenery">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/lake-night-860.webp 860w, assets/lake-night-1220.webp 1220w, assets/lake-night-1774.webp 1774w"
+                sizes="(max-width: 760px) 100vw, (max-width: 1200px) 800px, (max-width: 1620px) 64vw, 1036px">
+        <img class="landscape" src="assets/west-lake.webp"
+             srcset="assets/lake-860.webp 860w, assets/lake-1220.webp 1220w, assets/west-lake.webp 1774w"
+             sizes="(max-width: 760px) 100vw, (max-width: 1200px) 800px, (max-width: 1620px) 64vw, 1036px"
+             alt="" loading="lazy" fetchpriority="high" width="1774" height="887">
+      </picture>
+      <script>
+        // Apply the saved appearance before the browser fetches a full illustration.
+        (() => {
+          const art = document.querySelector('.scenery');
+          art.querySelector('source').media = document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
+          art.querySelector('img').loading = 'eager';
+        })();
+      </script>
+    </section>
 
-    <div class="wrap sections">
-      <section aria-labelledby="papers">
-        <h2 id="papers"><span class="zh">学术论文</span><span class="en" lang="en">Publications</span><i></i></h2>
-        <article class="paper">
-          <a href="assets/pvbench.png" class="thumbnail" data-figure="PVBench" aria-haspopup="dialog">
-            <img src="assets/pvbench.png" alt="PVBench · Figure 1">
-            <span class="zoom"><svg class="icon i-zoom" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 6 6M7 10h6m-3-3v6"/></svg><span class="zh">查看原图</span><span class="en" lang="en">Enlarge</span></span>
-          </a>
-          <div class="paper-info">
-            <div class="byline"><span class="venue">ICLR 2027</span><span class="zh">第一作者 · 已录用</span><span class="en" lang="en">First author · Accepted</span></div>
-            <h3 lang="en"><a href="https://arxiv.org/abs/2610.26711" target="_blank" rel="noopener noreferrer">PVBench: Quantifying Physical Plausibility in Video Generation with Object-Level Physical Measurements</a></h3>
-            <p class="authors" lang="en"><strong>Kaiwei Chen</strong>, Moran Li, Zhenye Gan, Yabiao Wang, Chengjie Wang, Kexin Zhang, Yong Liu, Jiangning Zhang</p>
-            <p class="abstract"><span class="zh">通过测量物体的姿态、运动轨迹和动量变化，评估生成视频中的运动是否符合物理规律。</span><span class="en" lang="en">We track object poses, trajectories and changes in momentum to test whether motion in generated videos follows the laws of physics.</span></p>
-            <div class="resources">
-              <a href="https://arxiv.org/abs/2610.26711" target="_blank" rel="noopener noreferrer"><svg class="icon i-article" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2h-9A1.5 1.5 0 0 0 4 3.5v17A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5V7.6L14.5 2Z"/><path d="M14 2.5V8h5.5M8 12h8m-8 4h6"/></svg><span class="zh">论文</span><span class="en" lang="en">Paper</span></a>
-              <a href="https://kszg-11.github.io/PVBench-Website/" target="_blank" rel="noopener noreferrer"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="zh">项目主页</span><span class="en" lang="en">Project</span></a>
-              <a href="https://github.com/KSZG-11/PVBench" target="_blank" rel="noopener noreferrer"><svg class="icon i-github" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.27 3.37.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.09 0 0 .98-.31 3.19 1.2a11.1 11.1 0 0 1 5.81 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.09.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span class="zh">代码</span><span class="en" lang="en">Code</span></a>
-              <button type="button" data-cite="PVBench" aria-haspopup="dialog"><svg class="icon i-quotes" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5v-5q0-6 6-7M3 12h6v6H3m11-.5v-5q0-6 6-7M14 12h6v6h-6"/></svg>BibTeX</button>
+    <section id="papers" class="publications" aria-labelledby="pub-heading">
+      <div class="wrap">
+        <h2 id="pub-heading"><span class="zh">学术论文</span><span class="en" lang="en">Publications</span></h2>
+        <div class="paper-grid">
+          <article class="paper accepted" id="pvbench">
+            <div class="byline">
+              <span class="venue" lang="en">ICLR 2027</span>
+              <span class="zh">第一作者 · 已录用</span><span class="en" lang="en">First author · Accepted</span>
             </div>
-          </div>
-        </article>
-        <article class="paper">
-          <a href="assets/psychemme.webp" class="thumbnail" data-figure="PsycheMME" aria-haspopup="dialog">
-            <img src="assets/psychemme.webp" alt="PsycheMME · Figure 1">
-            <span class="zoom"><svg class="icon i-zoom" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 6 6M7 10h6m-3-3v6"/></svg><span class="zh">查看原图</span><span class="en" lang="en">Enlarge</span></span>
-          </a>
-          <div class="paper-info">
-            <div class="byline"><span class="venue">ACL Rolling Review</span><span class="zh">合作作者 · 2026 年 10 月投稿</span><span class="en" lang="en">Co-author · Submitted Oct 2026</span></div>
-            <h3 lang="en"><a href="https://arxiv.org/abs/2610.28625" target="_blank" rel="noopener noreferrer">PsycheMME: A Psychology-Informed Benchmark for Social Understanding and Interaction in Videos</a></h3>
-            <p class="authors" lang="en">Heran Hu, Yuhang Dong, Zhucun Xue, <strong>Kaiwei Chen</strong>, Yong Liu, Jiangning Zhang</p>
-            <p class="abstract"><span class="zh">通过 630 段视频中的 1,000 个问题，评估模型能否理解人物的需求，判断何时回应、如何回应。</span><span class="en" lang="en">With 1,000 questions across 630 videos, we test whether models can infer what people need and decide when and how to respond.</span></p>
+            <h3 lang="en">
+              <a href="https://arxiv.org/abs/2610.26711" target="_blank" rel="noopener noreferrer">
+                <span class="paper-name">PVBench<span class="sr-only">: </span></span>
+                <span class="paper-title">Quantifying Physical Plausibility in Video Generation with Object-Level Physical Measurements</span>
+              </a>
+            </h3>
+            <a class="thumbnail" href="assets/pvbench.png" data-figure="PVBench" data-width="1767" data-height="632"
+               aria-label="查看 PVBench 原图，物理评估指标与测量方法" data-label="Enlarge PVBench figure showing physical metrics and evaluation methods" aria-haspopup="dialog">
+              <img src="assets/pvbench-600.webp" srcset="assets/pvbench-600.webp 600w, assets/pvbench-1120.webp 1120w"
+                   sizes="(max-width: 760px) 88vw, (max-width: 1280px) 40vw, 490px"
+                   alt="PVBench · Figure 1" loading="lazy" decoding="async" width="1767" height="632">
+              <span class="enlarge"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+            </a>
+            <p class="abstract"><span class="zh">测量物体的姿态、运动轨迹和动量变化，判断生成视频里的运动是否符合物理规律。</span><span class="en" lang="en">We measure poses, trajectories and changes in momentum to test whether objects in generated videos obey the laws of physics.</span></p>
+            <p class="authors" lang="en"><strong>Kaiwei Chen</strong>, <span>Moran Li</span>, <span>Zhenye Gan</span>, <span>Yabiao Wang</span>, <span>Chengjie Wang</span>, <span>Kexin Zhang</span>, <span>Yong Liu</span>, <span>Jiangning Zhang</span></p>
             <div class="resources">
-              <a href="https://arxiv.org/abs/2610.28625" target="_blank" rel="noopener noreferrer"><svg class="icon i-article" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2h-9A1.5 1.5 0 0 0 4 3.5v17A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5V7.6L14.5 2Z"/><path d="M14 2.5V8h5.5M8 12h8m-8 4h6"/></svg><span class="zh">论文</span><span class="en" lang="en">Paper</span></a>
-              <a href="https://psychemme.github.io/" target="_blank" rel="noopener noreferrer"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="zh">项目主页</span><span class="en" lang="en">Project</span></a>
-              <a href="https://github.com/psychemme/PsycheMME" target="_blank" rel="noopener noreferrer"><svg class="icon i-github" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.27 3.37.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.09 0 0 .98-.31 3.19 1.2a11.1 11.1 0 0 1 5.81 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.09.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span class="zh">代码</span><span class="en" lang="en">Code</span></a>
-              <button type="button" data-cite="PsycheMME" aria-haspopup="dialog"><svg class="icon i-quotes" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5v-5q0-6 6-7M3 12h6v6H3m11-.5v-5q0-6 6-7M14 12h6v6h-6"/></svg>BibTeX</button>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section aria-labelledby="education">
-        <h2 id="education"><span class="zh">教育背景</span><span class="en" lang="en">Education</span><i></i></h2>
-        <div class="timeline">
-          <article>
-            <div class="date">2026.09 — <span class="zh">至今</span><span class="en" lang="en">Present</span></div>
-            <div>
-              <h3><span class="zh">浙江大学 · 控制科学与工程学院</span><span class="en" lang="en">Zhejiang University · College of Control Science and Engineering</span></h3>
-              <p><span class="zh">控制科学与工程，直博</span><span class="en" lang="en">PhD in Control Science and Engineering, direct-entry program</span></p>
+              <a href="https://arxiv.org/abs/2610.26711" target="_blank" rel="noopener noreferrer"><svg class="icon i-article" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 2h-9A1.5 1.5 0 0 0 4 3.5v17A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5V7.6L14.5 2Z"/><path d="M14 2.5V8h5.5M8 12h8m-8 4h6"/></svg><span class="zh">论文</span><span class="en" lang="en">Paper</span></a>
+              <a href="https://kszg-11.github.io/PVBench-Website/" target="_blank" rel="noopener noreferrer"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="zh">项目主页</span><span class="en" lang="en">Project</span></a>
+              <a href="https://github.com/KSZG-11/PVBench" target="_blank" rel="noopener noreferrer"><svg class="icon i-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7.5 6-6 6 6 6m9-12 6 6-6 6M14.2 3 9.8 21"/></svg><span class="zh">代码</span><span class="en" lang="en">Code</span></a>
+              <button type="button" data-cite="PVBench" aria-haspopup="dialog" hidden><svg class="icon i-quotes" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17.5v-5q0-6 6-7M3 12h6v6H3m11-.5v-5q0-6 6-7M14 12h6v6h-6"/></svg>BibTeX</button>
             </div>
           </article>
-          <article>
-            <div class="date">2022.09 — 2026.06</div>
-            <div>
-              <h3><span class="zh">浙江大学 · 电气工程学院</span><span class="en" lang="en">Zhejiang University · College of Electrical Engineering</span></h3>
-              <p><span class="zh">自动化本科，辅修竺可桢学院工程教育高级班（ACEE）。</span><span class="en" lang="en">BEng in Automation with a minor in Advanced Engineering Education (ACEE), Chu Kochen Honors College.</span></p>
-              <p class="rank"><span class="zh">主修加权绩点 4.88 / 5.00　专业排名 1 / 56</span><span class="en" lang="en">Major GPA 4.88 / 5.00　Rank 1 / 56</span></p>
+          <article class="paper submitted" id="psychemme">
+            <div class="byline">
+              <span class="venue" lang="en">ACL Rolling Review</span>
+              <span class="zh">合作作者 · 2026 年 10 月投稿</span><span class="en" lang="en">Co-author · Submitted Oct 2026</span>
             </div>
+            <h3 lang="en">
+              <a href="https://arxiv.org/abs/2610.28625" target="_blank" rel="noopener noreferrer">
+                <span class="paper-name">PsycheMME<span class="sr-only">: </span></span>
+                <span class="paper-title">A Psychology-Informed Benchmark for Social Understanding and Interaction in Videos</span>
+              </a>
+            </h3>
+            <a class="thumbnail" href="assets/psychemme.webp" data-figure="PsycheMME" data-width="3000" data-height="1431"
+               aria-label="查看 PsycheMME 原图，视频场景与社会理解能力" data-label="Enlarge PsycheMME figure showing video scenarios and social understanding tasks" aria-haspopup="dialog">
+              <img src="assets/psychemme-600.webp" srcset="assets/psychemme-600.webp 600w, assets/psychemme-1120.webp 1120w"
+                   sizes="(max-width: 760px) 88vw, (max-width: 1280px) 40vw, 490px"
+                   alt="PsycheMME · Figure 1" loading="lazy" decoding="async" width="3000" height="1431">
+              <span class="enlarge"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+            </a>
+            <p class="abstract"><span class="zh">用 630 段视频和 1,000 个问题，评估模型能否理解人的需求，并判断何时回应、如何回应。</span><span class="en" lang="en">With 1,000 questions about 630 videos, we test whether models can infer what people need and decide when and how to respond.</span></p>
+            <p class="authors" lang="en"><span>Heran Hu</span>, <span>Yuhang Dong</span>, <span>Zhucun Xue</span>, <strong>Kaiwei Chen</strong>, <span>Yong Liu</span>, <span>Jiangning Zhang</span></p>
+            <div class="resources">
+              <a href="https://arxiv.org/abs/2610.28625" target="_blank" rel="noopener noreferrer"><svg class="icon i-article" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 2h-9A1.5 1.5 0 0 0 4 3.5v17A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5V7.6L14.5 2Z"/><path d="M14 2.5V8h5.5M8 12h8m-8 4h6"/></svg><span class="zh">论文</span><span class="en" lang="en">Paper</span></a>
+              <a href="https://psychemme.github.io/" target="_blank" rel="noopener noreferrer"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="zh">项目主页</span><span class="en" lang="en">Project</span></a>
+              <a href="https://github.com/psychemme/PsycheMME" target="_blank" rel="noopener noreferrer"><svg class="icon i-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7.5 6-6 6 6 6m9-12 6 6-6 6M14.2 3 9.8 21"/></svg><span class="zh">代码</span><span class="en" lang="en">Code</span></a>
+              <button type="button" data-cite="PsycheMME" aria-haspopup="dialog" hidden><svg class="icon i-quotes" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17.5v-5q0-6 6-7M3 12h6v6H3m11-.5v-5q0-6 6-7M14 12h6v6h-6"/></svg>BibTeX</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap experience">
+      <section class="chapter" id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading"><span class="zh">教育背景</span><span class="en" lang="en">Education</span></h2>
+        <div class="entries">
+          <article>
+            <p class="date">2026.09 – <span class="zh">至今</span><span class="en" lang="en">Present</span></p>
+            <h3><span class="zh">浙江大学 · 控制科学与工程学院</span><span class="en" lang="en">Zhejiang University · College of Control Science and Engineering</span></h3>
+            <p><span class="zh">控制科学与工程，直博</span><span class="en" lang="en">PhD in Control Science and Engineering, direct-entry program</span></p>
+          </article>
+          <article>
+            <p class="date">2022.09 – 2026.06</p>
+            <h3><span class="zh">浙江大学 · 电气工程学院</span><span class="en" lang="en">Zhejiang University · College of Electrical Engineering</span></h3>
+            <p><span class="zh">自动化本科，辅修竺可桢学院工程教育高级班（ACEE）。</span><span class="en" lang="en">BEng in Automation with a minor in Advanced Engineering Education (ACEE), Chu Kochen Honors College.</span></p>
+            <div class="record"><span><span class="zh">主修加权绩点</span><span class="en" lang="en">Major GPA</span> <strong>4.88 / 5.00</strong></span><span><span class="zh">专业排名</span><span class="en" lang="en">Rank</span> <strong>1 / 56</strong></span></div>
           </article>
         </div>
       </section>
 
-      <section aria-labelledby="projects">
-        <h2 id="projects"><span class="zh">项目经历</span><span class="en" lang="en">Projects</span><i></i></h2>
-        <div class="timeline">
+      <section class="chapter" id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading"><span class="zh">项目经历</span><span class="en" lang="en">Projects</span></h2>
+        <div class="entries">
           <article>
-            <div class="date">2024.11 — 2025.11</div>
-            <div>
-              <h3><span class="zh">浙江大学 ZJUNlict 机器人足球队</span><span class="en" lang="en">ZJUNlict · Robot soccer at Zhejiang University</span></h3>
-              <p><span class="zh">我在软件组负责自主射门项目，通过仿真训练机器人选择射门时机，也参与了点球和任意球的攻防战术设计。</span><span class="en" lang="en">I led the software team’s autonomous shooting project, trained robots in simulation to decide when to shoot, and worked on tactics for penalties and free kicks.</span></p>
-            </div>
+            <p class="date">2024.11 – 2025.11</p>
+            <h3><span class="zh">浙江大学 ZJUNlict 机器人足球队</span><span class="en" lang="en">ZJUNlict · Robot soccer at Zhejiang University</span></h3>
+            <p><span class="zh">我在软件组负责自主射门项目，在仿真中训练机器人选择射门时机，也参与了点球和任意球的攻防战术设计。</span><span class="en" lang="en">I led the software team’s autonomous shooting project. I trained robots in simulation to decide when to shoot and worked on tactics for penalties and free kicks.</span></p>
           </article>
           <article>
-            <div class="date">2025.06 — 2025.08</div>
-            <div>
-              <h3><span class="zh">“西门子杯”中国智能制造挑战赛</span><span class="en" lang="en">Siemens Cup China Intelligent Manufacturing Challenge</span></h3>
-              <p><span class="zh">我带队开发了一套工业分布式 I/O 系统，从电路设计、焊接到软硬件联调，完成了数字量输入输出和脉冲计数模块。</span><span class="en" lang="en">I led a team building a distributed industrial I/O system. I designed and assembled circuits, integrated the hardware and software, and implemented digital I/O and pulse counting.</span></p>
-            </div>
+            <p class="date">2025.06 – 2025.08</p>
+            <h3><span class="zh">“西门子杯”中国智能制造挑战赛</span><span class="en" lang="en">Siemens Cup China Intelligent Manufacturing Challenge</span></h3>
+            <p><span class="zh">我带队开发了一套工业分布式 I/O 系统，负责电路设计、焊接和软硬件联调，实现了数字量输入输出和脉冲计数。</span><span class="en" lang="en">I led a team building a distributed industrial I/O system. I designed and assembled circuits, integrated the hardware and software, and implemented digital I/O and pulse counting.</span></p>
           </article>
           <article>
-            <div class="date">2025.05 — 2025.07</div>
-            <div>
-              <h3><span class="zh">全国大学生智能汽车竞赛</span><span class="en" lang="en">National University Student Intelligent Car Competition</span></h3>
-              <p><span class="zh">在智能视觉组，我负责图像处理和运动控制。小车每秒处理 30 帧图像，沿赛道自主行驶，并把箱子推向指定位置。</span><span class="en" lang="en">I worked on vision and motion control for a three-wheeled omnidirectional car. It processed 30 frames per second to follow the track and push boxes to target locations.</span></p>
-            </div>
+            <p class="date">2025.05 – 2025.07</p>
+            <h3><span class="zh">全国大学生智能汽车竞赛</span><span class="en" lang="en">National University Student Intelligent Car Competition</span></h3>
+            <p><span class="zh">我在智能视觉组负责图像处理和运动控制。三轮全向小车每秒处理 30 帧图像，沿赛道自主行驶，并把箱子推向指定位置。</span><span class="en" lang="en">I worked on vision and motion control for a three-wheeled omnidirectional car. It processed 30 frames per second to follow the track and push boxes to target locations.</span></p>
           </article>
         </div>
       </section>
 
-      <section aria-labelledby="awards">
-        <h2 id="awards"><span class="zh">荣誉与奖励</span><span class="en" lang="en">Honors & Awards</span><i></i></h2>
-        <dl class="awards">
-          <div>
-            <dt><span class="zh">2021 年中国数学奥林匹克（CMO）</span><span class="en" lang="en">2021 Chinese Mathematical Olympiad (CMO)</span></dt>
-            <dd><span class="zh">铜牌</span><span class="en" lang="en">Bronze Medal</span></dd>
-          </div>
-          <div>
-            <dt><span class="zh">“西门子杯”中国智能制造挑战赛 · 工业硬件研发</span><span class="en" lang="en">Siemens Cup · Industrial Hardware R&D</span></dt>
-            <dd><span class="zh">全国初赛特等奖、全国决赛二等奖</span><span class="en" lang="en">Grand Prize, National Preliminary Round · Second Prize, National Finals</span></dd>
-          </div>
-          <div>
-            <dt><span class="zh">全国大学生智能汽车竞赛 · 智能视觉组</span><span class="en" lang="en">National University Student Intelligent Car Competition · Intelligent Vision</span></dt>
-            <dd><span class="zh">浙江赛区一等奖</span><span class="en" lang="en">First Prize, Zhejiang Division</span></dd>
-          </div>
-          <div>
-            <dt><span class="zh">浙江省大学生机器人竞赛 · 小型足球机器人团体对抗赛</span><span class="en" lang="en">Zhejiang Provincial Collegiate Robotics Competition · Small-Size Robot Soccer</span></dt>
-            <dd><span class="zh">团体一等奖</span><span class="en" lang="en">First Prize, Team Event</span></dd>
-          </div>
-          <div>
-            <dt><span class="zh">浙江省大学生物理创新（理论）竞赛</span><span class="en" lang="en">Zhejiang Provincial Collegiate Physics Innovation Competition · Theory</span></dt>
-            <dd><span class="zh">三等奖</span><span class="en" lang="en">Third Prize</span></dd>
-          </div>
-        </dl>
-        <div class="recognition">
-          <h3><span class="zh">奖学金</span><span class="en" lang="en">Scholarships</span></h3>
-          <p><span class="zh">国家励志奖学金（两次）、浙江省政府奖学金、特高压电网奖学金、浙江大学一等、二等、三等奖学金、永平奖学金、申和励志奖学金。</span><span class="en" lang="en">National Encouragement Scholarship (twice), Zhejiang Provincial Government Scholarship, UHV Power Grid Scholarship, Zhejiang University Scholarships (first, second and third class), Yongping Scholarship and Shenhe Encouragement Scholarship.</span></p>
-          <h3><span class="zh">荣誉称号</span><span class="en" lang="en">Distinctions</span></h3>
-          <p><span class="zh">浙江省优秀毕业生、浙江大学优秀毕业生、浙江大学优秀学生。获学业优秀、创新创业、对外交流、公益服务及社会工作标兵称号。</span><span class="en" lang="en">Outstanding Graduate of Zhejiang Province and Zhejiang University, and Outstanding Student of Zhejiang University. Recognized for academic excellence, innovation and entrepreneurship, international exchange, public service and student leadership.</span></p>
+      <section class="chapter" id="awards" aria-labelledby="awards-heading">
+        <h2 id="awards-heading"><span class="zh">荣誉与奖励</span><span class="en" lang="en">Honors &amp; awards</span></h2>
+        <div class="entries">
+          <h3><span class="zh">学科竞赛</span><span class="en" lang="en">Competitions</span></h3>
+          <dl class="awards">
+            <div>
+              <dt><span class="zh">2021 年中国数学奥林匹克（CMO）</span><span class="en" lang="en">2021 Chinese Mathematical Olympiad (CMO)</span></dt>
+              <dd><span class="zh">铜牌</span><span class="en" lang="en">Bronze Medal</span></dd>
+            </div>
+            <div>
+              <dt><span class="zh">“西门子杯”中国智能制造挑战赛 · 工业硬件研发</span><span class="en" lang="en">Siemens Cup · Industrial Hardware R&amp;D</span></dt>
+              <dd><span class="zh">全国初赛特等奖、全国决赛二等奖</span><span class="en" lang="en">Grand Prize, National Preliminary Round · Second Prize, National Finals</span></dd>
+            </div>
+            <div>
+              <dt><span class="zh">全国大学生智能汽车竞赛 · 智能视觉组</span><span class="en" lang="en">National University Student Intelligent Car Competition · Intelligent Vision</span></dt>
+              <dd><span class="zh">浙江赛区一等奖</span><span class="en" lang="en">First Prize, Zhejiang Division</span></dd>
+            </div>
+            <div>
+              <dt><span class="zh">浙江省大学生机器人竞赛 · 小型足球机器人团体对抗赛</span><span class="en" lang="en">Zhejiang Provincial Collegiate Robotics Competition · Small-Size Robot Soccer</span></dt>
+              <dd><span class="zh">团体一等奖</span><span class="en" lang="en">First Prize, Team Event</span></dd>
+            </div>
+            <div>
+              <dt><span class="zh">浙江省大学生物理创新（理论）竞赛</span><span class="en" lang="en">Zhejiang Provincial Collegiate Physics Innovation Competition · Theory</span></dt>
+              <dd><span class="zh">三等奖</span><span class="en" lang="en">Third Prize</span></dd>
+            </div>
+          </dl>
+          <details class="recognition">
+            <summary><span class="zh">奖学金</span><span class="en" lang="en">Scholarships</span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg></summary>
+            <ul>
+              <li><span class="zh">国家励志奖学金（两次）</span><span class="en" lang="en">National Encouragement Scholarship (twice)</span></li>
+              <li><span class="zh">浙江省政府奖学金</span><span class="en" lang="en">Zhejiang Provincial Government Scholarship</span></li>
+              <li><span class="zh">特高压电网奖学金</span><span class="en" lang="en">UHV Power Grid Scholarship</span></li>
+              <li><span class="zh">浙江大学一等、二等、三等奖学金</span><span class="en" lang="en">Zhejiang University Scholarships (first, second and third class)</span></li>
+              <li><span class="zh">永平奖学金、申和励志奖学金</span><span class="en" lang="en">Yongping Scholarship and Shenhe Encouragement Scholarship</span></li>
+            </ul>
+          </details>
+          <details class="recognition">
+            <summary><span class="zh">荣誉称号</span><span class="en" lang="en">Distinctions</span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg></summary>
+            <ul>
+              <li><span class="zh">浙江省优秀毕业生</span><span class="en" lang="en">Outstanding Graduate of Zhejiang Province</span></li>
+              <li><span class="zh">浙江大学优秀毕业生、优秀学生</span><span class="en" lang="en">Outstanding Graduate and Outstanding Student of Zhejiang University</span></li>
+              <li><span class="zh">浙江大学学业优秀、创新创业、对外交流、公益服务及社会工作标兵</span><span class="en" lang="en">Recognized at Zhejiang University for academic excellence, innovation and entrepreneurship, international exchange, public service and student leadership</span></li>
+            </ul>
+          </details>
         </div>
       </section>
     </div>
@@ -167,14 +252,26 @@
 
   <dialog aria-labelledby="popup-title">
     <div class="dialog-head">
-      <h3 id="popup-title"></h3>
-      <button class="close" type="button" aria-label="关闭 / Close" autofocus><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      <h2 id="popup-title"></h2>
+      <button class="close round" type="button" aria-label="关闭" data-label="Close" autofocus><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
-    <a class="original" target="_blank" rel="noopener"><img alt=""></a>
-    <div class="citation">
-      <pre tabindex="0"></pre>
-      <button type="button" class="copy"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2h1"/></svg><span class="zh">复制引用</span><span class="en" lang="en">Copy citation</span></button>
-      <span role="status"></span>
+    <div class="viewer" hidden>
+      <div class="viewport" tabindex="0" role="region" aria-label="论文插图" data-label="Paper figure">
+        <img alt="" draggable="false">
+      </div>
+      <div class="tools">
+        <a class="original" target="_blank" rel="noopener noreferrer"><span class="zh">打开原图</span><span class="en" lang="en">Open original</span><svg class="icon i-new" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14m0-9H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg></a>
+        <button class="round" type="button" data-zoom="out" aria-label="缩小" data-label="Zoom out"><svg class="icon i-minus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15"/></svg></button>
+        <button class="fit" type="button" data-zoom="fit" aria-label="适应窗口" data-label="Fit to window"></button>
+        <button class="round" type="button" data-zoom="in" aria-label="放大" data-label="Zoom in"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg></button>
+      </div>
+    </div>
+    <div class="citation" hidden>
+      <pre tabindex="0" lang="en"></pre>
+      <div class="cite-actions">
+        <button type="button" class="copy"><svg class="icon i-copy" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2h1"/></svg><span class="zh">复制引用</span><span class="en" lang="en">Copy citation</span></button>
+        <span role="status"></span>
+      </div>
     </div>
     <template id="ref-PVBench">@article{chen2026pvbench,
   title = {{PVBench}: Quantifying Physical Plausibility in Video Generation with Object-Level Physical Measurements},
@@ -191,10 +288,13 @@
   url = {https://arxiv.org/abs/2610.28625}
 }</template>
   </dialog>
-  <footer class="wrap footer">
-    <small>© 2026 Kaiwei Chen</small>
-    <a href="life.html" data-local><span class="zh">研究之外</span><span class="en" lang="en">Life outside research</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span><svg class="icon i-top" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
+
+  <footer>
+    <div class="wrap foot">
+      <small>© 2026 Kaiwei Chen</small>
+      <a class="other-page" data-local href="life.html"><span class="zh">研究之外</span><span class="en" lang="en">Life outside research</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span><svg class="icon i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
+    </div>
   </footer>
 </body>
 </html>
