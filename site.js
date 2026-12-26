@@ -11,7 +11,6 @@
 
   const themeButton = $('.appearance');
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  const art = $('.scenery source');
   const scene = $('.scenery img');
   function linkedTheme() {
     const value = new URLSearchParams(location.search).get('theme');
@@ -28,8 +27,7 @@
   }
   function setAppearance(mode) {
     root.dataset.theme = mode;
-    const media = mode === 'dark' ? 'all' : 'not all';
-    if (art.media !== media) art.media = media;
+    if (scene.srcset !== scene.dataset[mode]) scene.srcset = scene.dataset[mode];
     $('meta[name="theme-color"]').content = mode === 'dark' ? '#0b1014' : '#ffffff';
     updateThemeLabel();
   }

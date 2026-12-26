@@ -31,7 +31,7 @@
     })();
   </script>
   <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=3" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body id="top" class="academic">
   <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -82,22 +82,24 @@
           </div>
         </div>
       </div>
-      <picture class="scenery">
-        <source media="(prefers-color-scheme: dark)" srcset="assets/lake-night-860.webp 860w, assets/lake-night-1220.webp 1220w, assets/lake-night-1774.webp 1774w"
-                sizes="(max-width: 760px) 100vw, (max-width: 1200px) 800px, (max-width: 1620px) 64vw, 1036px">
-        <img class="landscape" src="assets/west-lake.webp"
-             srcset="assets/lake-860.webp 860w, assets/lake-1220.webp 1220w, assets/west-lake.webp 1774w"
-             sizes="(max-width: 760px) 100vw, (max-width: 1200px) 800px, (max-width: 1620px) 64vw, 1036px"
-             alt="" loading="lazy" fetchpriority="high" width="1774" height="887">
-      </picture>
-      <script>
-        // Apply the saved appearance before the browser fetches a full illustration.
-        (() => {
-          const art = document.querySelector('.scenery');
-          art.querySelector('source').media = document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
-          art.querySelector('img').loading = 'eager';
-        })();
-      </script>
+      <div class="scenery">
+        <template>
+          <img class="landscape" src="assets/west-lake.webp" alt="" width="1774" height="887" fetchpriority="high"
+               sizes="(max-width: 760px) 100vw, (max-width: 1200px) 800px, (max-width: 1620px) 64vw, 1036px"
+               data-light="assets/lake-860.webp 860w, assets/lake-1220.webp 1220w, assets/west-lake.webp 1774w"
+               data-dark="assets/lake-night-860.webp 860w, assets/lake-night-1220.webp 1220w, assets/lake-night-1774.webp 1774w">
+        </template>
+        <script>
+          // Choose the artwork before inserting the image so only one theme is downloaded.
+          (() => {
+            const slot = document.currentScript.previousElementSibling;
+            const image = slot.content.querySelector('img');
+            image.srcset = image.dataset[document.documentElement.dataset.theme || 'light'];
+            slot.replaceWith(image);
+          })();
+        </script>
+        <noscript><img class="landscape" src="assets/west-lake.webp" alt="" width="1774" height="887"></noscript>
+      </div>
     </section>
 
     <section id="papers" class="publications" aria-labelledby="pub-heading">

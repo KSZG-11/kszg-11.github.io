@@ -31,7 +31,7 @@
     })();
   </script>
   <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=3" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body id="top" class="life">
   <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -53,20 +53,24 @@
     <h1><span class="zh">研究之外</span><span class="en" lang="en">Beyond research</span></h1>
     <p class="lead"><span class="zh">空闲时，我喜欢弹钢琴和吉他，也喜欢摄影、打乒乓球和踢足球。</span><span class="en" lang="en">I spend my free time playing piano and guitar, taking photos, and playing table tennis and football.</span></p>
     <div class="still-life">
-      <picture class="scenery">
-        <source media="(prefers-color-scheme: dark)" srcset="assets/studio-night-640.webp 640w, assets/studio-night-960.webp 960w, assets/studio-night-1400.webp 1400w, assets/studio-night-1902.webp 1902w"
-                sizes="(max-width: 760px) 100vw, (max-width: 1100px) 90vw, 990px">
-        <img src="assets/life.webp" srcset="assets/studio-640.webp 640w, assets/studio-960.webp 960w, assets/studio-1400.webp 1400w, assets/life.webp 1902w"
-             sizes="(max-width: 760px) 100vw, (max-width: 1100px) 90vw, 990px" alt="" width="1902" height="827" loading="lazy" fetchpriority="high">
-      </picture>
-      <script>
-        // Apply the saved appearance before the browser fetches a full illustration.
-        (() => {
-          const art = document.querySelector('.scenery');
-          art.querySelector('source').media = document.documentElement.dataset.theme === 'dark' ? 'all' : 'not all';
-          art.querySelector('img').loading = 'eager';
-        })();
-      </script>
+      <div class="scenery">
+        <template>
+          <img src="assets/life.webp" alt="" width="1902" height="827" fetchpriority="high"
+               sizes="(max-width: 760px) 100vw, (max-width: 1100px) 90vw, 990px"
+               data-light="assets/studio-640.webp 640w, assets/studio-960.webp 960w, assets/studio-1400.webp 1400w, assets/life.webp 1902w"
+               data-dark="assets/studio-night-640.webp 640w, assets/studio-night-960.webp 960w, assets/studio-night-1400.webp 1400w, assets/studio-night-1902.webp 1902w">
+        </template>
+        <script>
+          // Choose the artwork before inserting the image so only one theme is downloaded.
+          (() => {
+            const slot = document.currentScript.previousElementSibling;
+            const image = slot.content.querySelector('img');
+            image.srcset = image.dataset[document.documentElement.dataset.theme || 'light'];
+            slot.replaceWith(image);
+          })();
+        </script>
+        <noscript><img src="assets/life.webp" alt="" width="1902" height="827"></noscript>
+      </div>
       <button class="point" data-pick="piano" type="button" style="--x:28%;--y:43%" hidden>
         <span class="point-label"><span class="zh">钢琴</span><span class="en" lang="en">Piano</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
       </button>
