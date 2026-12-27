@@ -9,62 +9,115 @@
   const isLife = document.body.classList.contains('life');
   const labels = all('[data-label]').map(el => [el, el.getAttribute('aria-label'), el.dataset.label]);
 
+  const lake = window.WestLake;
   const themeButton = $('.appearance');
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const scene = $('.scenery img');
-  function linkedTheme() {
-    const value = new URLSearchParams(location.search).get('theme');
-    return value === 'dark' || value === 'light' ? value : null;
-  }
-  const currentMode = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
+  const clockButton = $('.lake-clock');
+  const lakePanel = $('#lake-panel');
+  const names = { dawn: ['晨曦','Dawn'], light: ['白昼','Day'], dusk: ['黄昏','Dusk'], dark: ['夜色','Night'] };
+  const linkedTheme = lake.linked;
+  let clockTimer;
 
   function updateThemeLabel() {
-    const label = currentMode() === 'dark'
+    const label = root.dataset.theme === 'dark'
       ? text('切换至浅色外观', 'Switch to light mode')
       : text('切换至深色外观', 'Switch to dark mode');
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
+    if (!clockButton) return;
+    const state = lake.state();
+    const current = lake.clock(state.minute);
+    const realTime = state.mode === 'auto';
+    const title = text(...names[state.scene]);
+    $('.scene-time').textContent = realTime ? current : text('预览','Preview');
+    $('.scene-name').textContent = title;
+    clockButton.title = text('切换西湖时段','Change the West Lake scene');
+    clockButton.setAttribute('aria-label', text(
+      '杭州西湖 ' + current + '，' + (realTime ? '实时' : '预览') + title + '。切换时段',
+      'West Lake, Hangzhou, ' + current + '. ' + title + (realTime ? ', live.' : ' preview.') + ' Change scene'
+    ));
+    $('#hz-time').textContent = current;
+    $('#sunrise').textContent = lake.clock(state.sunrise);
+    $('#sunset').textContent = lake.clock(state.sunset);
+    for (const button of all('[data-phase]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.phase === state.mode));
+    }
   }
-  function setAppearance(mode) {
-    root.dataset.theme = mode;
-    if (scene.srcset !== scene.dataset[mode]) scene.srcset = scene.dataset[mode];
-    $('meta[name="theme-color"]').content = mode === 'dark' ? '#0b1014' : '#ffffff';
-    updateThemeLabel();
+
+  function applyAppearance(animate = false) {
+    const state = lake.state();
+    const variant = isLife ? state.theme : state.scene;
+    function paint() {
+      root.dataset.theme = state.theme;
+      root.dataset.scene = state.scene;
+      if (scene.srcset !== scene.dataset[variant]) scene.srcset = scene.dataset[variant];
+      $('meta[name="theme-color"]').content = state.theme === 'dark' ? '#0b1014' : '#ffffff';
+      updateThemeLabel();
+    }
+    if (animate && root.dataset.scene !== state.scene && document.startViewTransition &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(async () => {
+        paint();
+        await Promise.race([scene.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, 280))]);
+      });
+    } else paint();
   }
+
+  function refreshClock() {
+    clearTimeout(clockTimer);
+    if (document.hidden) return;
+    applyAppearance(true);
+    clockTimer = setTimeout(refreshClock, 60050 - Date.now() % 60000);
+  }
+
+  function setView(mode) {
+    lake.save(mode);
+    setLanguageLinks();
+    applyAppearance(true);
+  }
+
   function initAppearance() {
     themeButton.hidden = false;
-    setAppearance(currentMode());
-    const systemSetting = () => systemTheme.matches ? 'dark' : 'light';
-    const update = () => {
-      let saved;
-      try { saved = localStorage.getItem('kaiwei-theme'); } catch {}
-      setAppearance(linkedTheme() || (saved === 'dark' || saved === 'light' ? saved : systemSetting()));
-    };
-    systemTheme.addEventListener('change', update);
-    window.addEventListener('pageshow', e => { if (e.persisted) update(); });
-    window.addEventListener('storage', e => { if (e.key === 'kaiwei-theme') update(); });
+    applyAppearance();
+    refreshClock();
+    document.addEventListener('visibilitychange', refreshClock);
+    window.addEventListener('pageshow', refreshClock);
+    window.addEventListener('pagehide', () => clearTimeout(clockTimer));
+    window.addEventListener('storage', e => { if (e.key === lake.key || !e.key) refreshClock(); });
+    lake.system.addEventListener('change', () => { if (lake.state().mode === 'system') refreshClock(); });
     themeButton.addEventListener('click', () => {
-      const mode = currentMode() === 'dark' ? 'light' : 'dark';
-      if (linkedTheme() && location.protocol !== 'file:') {
+      const target = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setView(target === lake.state(Date.now(), 'auto').theme ? 'auto' : target);
+    });
+    if (!lakePanel?.showModal) return;
+    clockButton.hidden = false;
+    clockButton.addEventListener('click', () => {
+      for (const img of all('.scene-option img:not([src])')) img.src = img.dataset.src;
+      updateThemeLabel();
+      lakePanel.showModal();
+    });
+    $('.lake-close').addEventListener('click', () => lakePanel.close());
+    lakePanel.addEventListener('click', event => {
+      if (event.target !== lakePanel) return;
+      const r = lakePanel.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) lakePanel.close();
+    });
+    for (const option of all('[data-phase]')) {
+      option.addEventListener('click', () => {
+        lakePanel.close();
+        const chosen = option.dataset.phase;
+        if (chosen === 'auto' || location.protocol === 'file:') {
+          setView(chosen);
+          return;
+        }
+        // A preview is shareable and never changes the saved preference.
         const url = new URL(location.href);
-        url.searchParams.delete('theme');
+        url.searchParams.set('theme', chosen);
         history.replaceState(null, '', url);
         setLanguageLinks();
-      }
-      try {
-        if (mode === systemSetting()) localStorage.removeItem('kaiwei-theme');
-        else localStorage.setItem('kaiwei-theme', mode);
-      } catch {}
-      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setAppearance(mode);
-        return;
-      }
-      document.startViewTransition(async () => {
-        setAppearance(mode);
-        // Avoid holding up navigation when the image needs time to download.
-        await Promise.race([scene.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, 240))]);
+        applyAppearance(true);
       });
-    });
+    }
   }
 
   function setLanguageLinks() {
@@ -87,6 +140,7 @@
     for (const [el, zh, en] of labels) el.setAttribute('aria-label', text(zh, en));
     setLanguageLinks();
     updateThemeLabel();
+    document.dispatchEvent(new Event('languagechange'));
     try { localStorage.setItem('language', text('zh', 'en')); } catch {}
   }
 
@@ -102,7 +156,7 @@
     destination.searchParams.set('lang', text('en', 'zh'));
     history.replaceState(null, '', destination);
     // Keep the paragraph being read in view as the translated text reflows.
-    const entries = all('main > section, .paper, .chapter, .entries article, .awards > div, .recognition');
+    const entries = all('main > section, .paper, .journey, .milestone:not([hidden]), .chapter, .entries article, .awards > div, .recognition');
     const bar = $('.masthead').offsetHeight;
     const anchor = entries.filter(el => el.getBoundingClientRect().top <= bar + 30).pop();
     const before = anchor?.getBoundingClientRect().top;
@@ -157,6 +211,7 @@
     picker.className = 'picker';
     group.prepend(picker);
     let selected;
+    let activeTopic;
     function align() {
       picker.style.width = selected.offsetWidth + 'px';
       picker.style.transform = 'translateX(' + selected.offsetLeft + 'px)';
@@ -173,14 +228,24 @@
         point.setAttribute('aria-pressed', String(point.dataset.pick === current));
       }
       for (const el of notes) el.hidden = el.id !== current;
+      if (activeTopic !== current) {
+        activeTopic = current;
+        document.dispatchEvent(new CustomEvent('interestchange', {detail: current}));
+      }
       align();
     }
     function change(topic) {
       select(topic);
+      if (topic === 'piano') requestAnimationFrame(() => {
+        const instrument = $('#instrument');
+        if (instrument && !instrument.hidden && instrument.getBoundingClientRect().bottom > innerHeight - 20) {
+          instrument.scrollIntoView({block: 'center'});
+        }
+      });
       history.replaceState(null, '', '#' + topic);
       setLanguageLinks();
     }
-    for (const control of [...links, ...points]) {
+    for (const control of [...links, ...points, ...all('.play-link')]) {
       control.addEventListener('click', e => {
         if (!plainClick(e)) return;
         e.preventDefault();
@@ -246,7 +311,7 @@
   }
 
   function initPapers() {
-    const modal = $('dialog');
+    const modal = $('#paper-panel');
     if (!modal?.showModal) return;
     const viewer = $('.viewer');
     const viewport = $('.viewport');

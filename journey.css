@@ -1,0 +1,241 @@
+/* The time on the lake is always China Standard Time, independent of the viewer. */
+.lake-clock {
+  position: absolute;
+  z-index: 2;
+  right: max(3.8vw, calc((100% - 1380px) / 2));
+  bottom: clamp(22px, 2.6vw, 46px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding-inline: 15px 12px;
+  border-radius: 24px;
+  border: 1px solid #ffffffad;
+  background: #ffffffeb;
+  box-shadow: 0 2px 16px #1026291c, 0 1px 3px #0d292512;
+  -webkit-backdrop-filter: blur(15px) saturate(1.3);
+  backdrop-filter: blur(15px) saturate(1.3);
+  color: #182629;
+  font-size: .85rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+[data-theme="dark"] .lake-clock {
+  background: #0e1b25de;
+  color: #fff;
+  border-color: #ffffff42;
+}
+.lake-clock:hover { transform: translateY(-2px); background: #fff; }
+[data-theme="dark"] .lake-clock:hover { background: #132832; }
+.lake-clock .i-chevron { margin-left: -3px; }
+.scene-time, .local-time { font-variant-numeric: tabular-nums; }
+.scene-name { display: flex; align-items: center; color: var(--accent); }
+.scene-name::before { content: ""; height: 3px; width: 3px; border-radius: 50%; background: currentColor; margin-right: 8px; }
+#lake-panel { width: min(535px, 94vw); }
+#lake-panel .dialog-head { margin-bottom: 7px; }
+#lake-title { font-size: 1.45rem; }
+.local-time, .local-time div, .use-clock { display: flex; align-items: center; }
+.local-time {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 21px;
+  gap: 5px 10px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.local-time div { gap: 6px; white-space: nowrap; }
+.local-time strong { color: var(--ink); }
+.local-time .icon { color: var(--accent); }
+.scene-options {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.scene-option {
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background: var(--control);
+  color: #fff;
+  aspect-ratio: 1.86;
+  text-align: left;
+}
+.scene-option img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .44s var(--curve);
+}
+.scene-option::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, #001423d9, #00142300 63%);
+}
+.scene-title { position: absolute; z-index: 1; left: 15px; bottom: 10px; color: #fff; font-weight: 700; }
+.scene-option .i-check {
+  position: absolute; z-index: 1; top: 9px; right: 9px;
+  width: 24px; height: 24px; padding: 4px;
+  background: var(--fill); color: white; border-radius: 50%; stroke-width: 2.3;
+  box-shadow: 0 0 0 2px white;
+}
+[data-phase][aria-pressed="false"] .i-check { display: none; }
+.scene-option[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); }
+.scene-option:hover img { transform: scale(1.045); }
+.use-clock {
+  width: 100%; min-height: 48px; margin: 17px 0 10px; padding: 8px 16px;
+  border-radius: 27px; gap: 9px; justify-content: center; font-size: .955rem; font-weight: 500;
+  color: var(--ink); background: var(--control);
+}
+.use-clock[aria-pressed="true"], .use-clock:enabled:hover { color: white; background: var(--fill); }
+.lake-help { text-align: center; color: var(--muted); font-size: .82rem; line-height: 1.55; text-wrap: balance; }
+
+/* Eight waypoints, kept in chronological reading order without JavaScript. */
+.journey {
+  padding-block: var(--section);
+  scroll-margin-top: var(--bar);
+  border-bottom: 1px solid var(--border);
+}
+.journey-head,.journey-controls,.journey-rail,.milestone,.milestone-content a {
+  display: flex; align-items: center;
+}
+.journey-head { justify-content: space-between; gap: 12px; }
+.journey-controls { gap: 10px; }
+.journey-count { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; margin-right: 12px; }
+.journey-controls .previous .icon { transform: rotate(180deg); }
+.journey-rail {
+  margin: 26px 0 23px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 6px 0;
+  scroll-snap-type: x proximity;
+}
+.journey-rail::-webkit-scrollbar { display:none; }
+.journey-rail button {
+  display: grid; grid-template-rows: auto 30px auto;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  flex: none; width: calc(100% / var(--stops, 8));
+  padding-block: 6px;
+  line-height: 1.45;
+  white-space: nowrap;
+  text-align: center;
+  font-size: .88rem;
+  color: var(--muted);
+  scroll-snap-align: start;
+}
+.journey-rail button:focus-visible { outline-offset: -3px; border-radius: 10px; }
+.journey-rail time { font-size: .965rem; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.station { position: relative; height: 2px; background: var(--border); width: 100%; }
+.station::before {
+  content: ""; position: absolute; height: 100%; inset: 0;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .4s var(--curve);
+}
+.station::after {
+  content: ""; position: absolute; border-radius: 50%; width: 9px; height: 9px; top: 50%; left: 50%;
+  transform: translate(-50%,-50%); background: #929fa4;
+  box-shadow: 0 0 0 4px var(--paper); transition: box-shadow .25s, transform .25s var(--curve), background .25s;
+}
+.journey-rail button:first-child .station { border-left: 0; width: 50%; margin-left: auto; }
+.journey-rail button:first-child .station::after { left: 0; }
+.journey-rail button:last-child .station { width: 50%; }
+.journey-rail button:last-child .station::after { left: 100%; }
+.journey-rail .visited .station::before { transform: scaleX(1); }
+.journey-rail [aria-selected="true"] .station::before { transform: scaleX(.5); }
+.journey-rail button:first-child[aria-selected="true"] .station::before { transform: scaleX(0); }
+.journey-rail button:last-child[aria-selected="true"] .station::before { transform: scaleX(1); }
+.visited .station::after { background: var(--accent); }
+.journey-rail [aria-selected="true"] .station::after {
+  background: var(--accent); transform: translate(-50%,-50%) scale(1.4);
+  box-shadow: 0 0 0 2px var(--paper),0 0 0 4px var(--accent);
+}
+.journey-rail [aria-selected="true"], .journey-rail [aria-selected="true"] time {
+  color: var(--accent); font-weight: 700;
+}
+.milestone {
+  padding: 34px clamp(30px,4.1vw,66px) 28px;
+  border-radius: 25px;
+  background: var(--gray);
+  justify-content: space-between;
+  gap: 36px;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.milestone-content { max-width: 650px; }
+.milestone time { font-size: .925rem; font-weight: 600; color: var(--accent); }
+.milestone h3 { margin: 8px 0 10px; font-size: clamp(1.5rem,2.05vw,2rem); letter-spacing: -.026em; }
+.milestone p { font-size: 1.02rem; line-height: 1.78; }
+.milestone-content a {
+  font-size: .96rem; color: var(--accent); margin-top: 9px; gap: 7px;
+  min-height: 42px; width: fit-content; font-weight: 600;
+}
+.milestone-content a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.milestone-content a .icon { transition: transform .2s; }
+.milestone-content a:hover .icon { transform: translateX(3px); }
+.story-art {
+  display: block; flex: none; width: 29%; max-width: 305px;
+  fill: none; color: var(--accent); stroke: currentColor; stroke-width: 2.6;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.story-art .dashed { stroke-dasharray: 5 8; }
+.story-art .fill { fill: var(--subtle); }
+.story-art .solid { fill: currentColor; }
+.art-medal { color: #884629; }
+.art-medal .solid { fill: #217e77; stroke: #1d6864; }
+.art-medal .fill { fill: #78c2b4; stroke: #1d6864; }
+.art-medal .gold { fill: #edb084; }
+.art-medal .gold-star { fill: #ffe2c2; }
+[data-theme="dark"] .art-medal { color: #efb486; }
+[data-theme="dark"] .art-medal .gold { fill: #81482f; }
+[data-theme="dark"] .art-medal .fill,[data-theme="dark"] .art-medal .solid { stroke: var(--accent); }
+.js .milestone-content,.js .story-art { animation: milestone-appear .34s var(--curve); }
+@keyframes milestone-appear { from { opacity: .2; transform: translateX(8px); } }
+html:not(.js) .milestone { margin-top: 25px; }
+@media(max-width: 1000px) {
+  .milestone { gap: 23px; }
+  .story-art { width: 26%; }
+  .lake-clock { bottom: 18px; }
+}
+@media(max-width: 760px) {
+  .lake-clock { right: var(--gutter); bottom: 18px; min-height: 38px; font-size: .8125rem; }
+  .journey-rail { margin: 17px calc(-.5 * var(--gutter)) 16px; }
+  .journey-head h2 { font-size: clamp(1.55rem, 7.2vw, 1.95rem); }
+  .journey-count { display: none; }
+  .journey-controls { gap: 7px; }
+  .journey-controls .round { width: 39px; height: 39px; }
+  .journey-rail button { font-size: .815rem; }
+  .journey-rail time { font-size: .91rem; }
+  .milestone { padding: 23px 25px 14px; }
+  .milestone p { font-size: .965rem; }
+  .milestone h3 { font-size: 1.35rem; }
+}
+@media(max-width: 570px) {
+  .lake-clock { bottom: 9px; min-height: 36px; gap: 6px; padding-inline: 10px; font-size: .77rem; }
+  .scene-name::before { margin-right: 6px; }
+  #lake-panel { padding: 18px; }
+  #lake-panel .dialog-head { padding-inline: 0; }
+  .scene-options { gap: 9px; }
+  .scene-option { aspect-ratio: 1.5; border-radius: 12px; }
+  .scene-title { left: 11px; bottom: 6px; font-size: .92rem; }
+  .scene-option .i-check { width: 20px; height: 20px; }
+  .local-time { font-size: .84rem; gap: 9px; margin-bottom: 16px; }
+  .local-time div:first-child { width: 100%; }
+  .milestone { display: block; position: relative; padding: 19px 20px 12px; border-radius: 19px; }
+  .story-art { position: absolute; top: 9px; right: 12px; width: 85px; }
+  .milestone time { display: flex; min-height: 28px; align-items: center; }
+  .milestone h3 { margin-top: 12px; font-size: 1.25rem; }
+  .milestone p { font-size: .935rem; }
+  .milestone-content a { margin-top: 5px; font-size:.9rem; }
+}
+@media(hover: hover) {
+  .journey-rail button:hover .station::after { background: var(--accent); }
+  .journey-rail button:hover time { color:var(--accent); }
+}
+@media(max-width: 370px) {
+  .journey-rail button .stop-label { font-size: .77rem; }
+  .journey-rail time { font-size: .825rem; }
+}
+@media(print) {
+  .lake-clock, .journey-controls, .journey-rail, .story-art, .milestone-content a { display:none!important; }
+  .journey { padding: 18pt 0; }
+  .journey .milestone { display: block!important; padding: 9pt 0; break-inside: avoid; }
+}

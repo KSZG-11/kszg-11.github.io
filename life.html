@@ -13,25 +13,11 @@
   <meta property="og:image" content="https://kszg-11.github.io/assets/studio-1400.webp">
   <link rel="canonical" href="https://kszg-11.github.io/life.html">
   <link rel="icon" href="assets/swallow.svg" type="image/svg+xml">
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const params = new URLSearchParams(location.search);
-      const lang = params.get('lang');
-      let language, theme;
-      try {
-        language = localStorage.getItem('language');
-        theme = localStorage.getItem('kaiwei-theme');
-      } catch {}
-      if (lang === 'en' || (lang !== 'zh' && language === 'en')) root.lang = 'en';
-      if (['light', 'dark'].includes(params.get('theme'))) theme = params.get('theme');
-      if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
-        root.dataset.theme = 'dark';
-      }
-    })();
-  </script>
-  <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=4" defer></script>
+  <script src="daylight.js?v=1"></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="piano.css?v=1">
+  <script src="site.js?v=5" defer></script>
+  <script src="piano.js?v=1" defer></script>
 </head>
 <body id="top" class="life">
   <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -51,7 +37,7 @@
 
   <main id="main" class="wrap pastimes">
     <h1><span class="zh">研究之外</span><span class="en" lang="en">Beyond research</span></h1>
-    <p class="lead"><span class="zh">空闲时，我喜欢弹钢琴和吉他，也喜欢摄影、打乒乓球和踢足球。</span><span class="en" lang="en">I spend my free time playing piano and guitar, taking photos, and playing table tennis and football.</span></p>
+    <p class="lead"><span class="zh">空闲时，我喜欢<a class="play-link" href="#piano" data-pick="piano" title="展开琴键">弹钢琴</a>和吉他，也喜欢摄影、打乒乓球和踢足球。</span><span class="en" lang="en">I spend my free time <a class="play-link" href="#piano" data-pick="piano" title="Open the keyboard">playing piano</a> and guitar, taking photos, and playing table tennis and football.</span></p>
     <div class="still-life">
       <div class="scenery">
         <template>
@@ -72,7 +58,7 @@
         <noscript><img src="assets/life.webp" alt="" width="1902" height="827"></noscript>
       </div>
       <button class="point" data-pick="piano" type="button" style="--x:28%;--y:43%" hidden>
-        <span class="point-label"><span class="zh">钢琴</span><span class="en" lang="en">Piano</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+        <span class="point-label"><span class="zh">弹奏钢琴</span><span class="en" lang="en">Play piano</span></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8Z" stroke-width="1" fill="currentColor"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
       </button>
       <button class="point" data-pick="camera" type="button" style="--x:42.3%;--y:60.5%" hidden>
         <span class="point-label"><span class="zh">摄影</span><span class="en" lang="en">Photography</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
@@ -94,9 +80,37 @@
       <a id="label-pong" href="#pong" data-pick="pong"><svg class="icon i-pong" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.6 14.7Q1.3 10 6.4 4.8q5.9-5.5 11.1-.2t-.4 11q-5.1 4.9-9 1.4l-3.6 4a1 1 0 0 1-1.5 0l-1.2-1.2a1 1 0 0 1 0-1.5l3.8-3.6ZM4.5 9l8.5 8.5"/><circle cx="20" cy="19.2" r="2.5"/></svg><span class="zh">乒乓球</span><span class="en" lang="en"><span class="long">Table tennis</span><span class="short">Ping-pong</span></span></a>
       <a id="label-soccer" href="#soccer" data-pick="soccer"><svg class="icon i-soccer" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7.5 7.6 11l1.6 4.8h5.6l1.6-4.8L12 7.5ZM12 7.5V4M7.6 11 4 9.4m5.2 6.4L7 19m7.8-3.2L17 19m-.6-8L20 9.4M8 3l4 1 4-1m5 4-1 2.4 1.8 4M20 18l-3 1-1 2M4 18l3 1 1 2M3 7l1 2.4-1.8 4"/></svg><span class="zh">足球</span><span class="en" lang="en">Football</span></a>
     </div>
-    <div class="notes" aria-live="polite" aria-atomic="true">
+    <div class="notes" aria-live="polite" aria-atomic="false">
       <section id="piano">
         <h2><span class="zh">钢琴</span><span class="en" lang="en">Piano</span></h2>
+        <div id="piano-mount">
+          <div id="instrument" role="group" aria-label="可演奏钢琴" data-label="Playable piano" aria-live="off" hidden>
+            <div class="casework">
+              <div class="piano-bar">
+                <div class="keyboard-name"><svg class="icon i-piano" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16m5-16v16m5-16v16"/><path stroke-width="3" stroke-linecap="butt" d="M7 4v9m5-9v9"/></svg><span class="zh">钢琴</span><span class="en" lang="en">Piano</span></div>
+                <div class="register">
+                  <button type="button" data-shift="-1" aria-label="降低一个八度" data-label="One octave down"><svg class="icon i-minus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                  <span class="range-label"></span>
+                  <button type="button" data-shift="1" aria-label="升高一个八度" data-label="One octave up"><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+                </div>
+                <button type="button" class="sustain" aria-pressed="false" aria-label="延音踏板" data-label="Sustain pedal"><svg class="icon i-pedal" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 17-8q1-.5 1 .7v8.7q0 1.6-1.5 1.6H4q-2 0-1-3Z"/><path d="M10 15v-4"/></svg><span class="zh">延音</span><span class="en" lang="en">Sustain</span></button>
+                <div class="level">
+                  <button type="button" class="silent" aria-pressed="false" aria-label="静音" data-label="Mute"><svg class="icon i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5zm4 5a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></svg><svg class="icon i-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5zm5 5 6 6m-6 0 6-6"/></svg></button>
+                  <input type="range" id="volume" aria-label="音量" data-label="Volume" min="0" max="100" value="55">
+                </div>
+                <button type="button" class="focus-keyboard" aria-label="放大钢琴" data-label="Expand piano" aria-haspopup="dialog"><svg class="icon i-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+                <button type="button" class="exit-keyboard" aria-label="收起钢琴" data-label="Close enlarged piano" hidden><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+              </div>
+              <div class="keybed" role="group" aria-label="琴键" data-label="Piano keys"></div>
+            </div>
+            <div class="piano-help">
+              <span class="desktop-help"><span class="zh">按琴键上的字母或数字演奏，按住空格键延音。</span><span class="en" lang="en">Play the letters and numbers shown on the keys. Hold Space to sustain.</span></span>
+              <span class="touch-help"><span class="zh">轻触或滑动琴键，多指可同时演奏。</span><span class="en" lang="en">Tap or slide over the keys. Use multiple fingers for chords.</span></span>
+              <span class="notes-readout" dir="ltr"></span>
+            </div>
+            <p class="audio-notice" role="status" hidden><span class="zh">暂时无法播放声音，请用支持网页音频的浏览器重新打开。</span><span class="en" lang="en">Audio is unavailable. Please open this page in a browser with Web Audio support.</span></p>
+          </div>
+        </div>
         <p><span class="zh">在钢琴上，两只手可以各走一条旋律。把左右手分开听，再合起来听，同一段音乐就有了不同的层次。</span><span class="en" lang="en">At the piano, each hand can carry a melody of its own. Listening to them separately, then together, brings out another layer of the piece.</span></p>
       </section>
       <section id="camera">
@@ -118,6 +132,7 @@
     </div>
   </main>
 
+  <dialog id="piano-stage" aria-label="钢琴演奏" data-label="Piano studio"></dialog>
   <footer>
     <div class="wrap foot">
       <small>© 2026 Kaiwei Chen</small>

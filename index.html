@@ -13,25 +13,11 @@
   <meta property="og:image" content="https://kszg-11.github.io/assets/lake-1220.webp">
   <link rel="canonical" href="https://kszg-11.github.io/">
   <link rel="icon" href="assets/swallow.svg" type="image/svg+xml">
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const params = new URLSearchParams(location.search);
-      const lang = params.get('lang');
-      let language, theme;
-      try {
-        language = localStorage.getItem('language');
-        theme = localStorage.getItem('kaiwei-theme');
-      } catch {}
-      if (lang === 'en' || (lang !== 'zh' && language === 'en')) root.lang = 'en';
-      if (['light', 'dark'].includes(params.get('theme'))) theme = params.get('theme');
-      if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
-        root.dataset.theme = 'dark';
-      }
-    })();
-  </script>
-  <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=4" defer></script>
+  <script src="daylight.js?v=1"></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="journey.css?v=1">
+  <script src="site.js?v=5" defer></script>
+  <script src="journey.js?v=1" defer></script>
 </head>
 <body id="top" class="academic">
   <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -44,6 +30,7 @@
           <div class="chapter-links">
             <a href="#top"><span class="zh">个人简介</span><span class="en" lang="en">Profile</span></a>
             <a href="#papers"><span class="zh">学术论文</span><span class="en" lang="en">Publications</span></a>
+            <a href="#timeline"><span class="zh">成长时间轴</span><span class="en" lang="en">Milestones</span></a>
             <a href="#education"><span class="zh">教育背景</span><span class="en" lang="en">Education</span></a>
             <a href="#projects"><span class="zh">项目经历</span><span class="en" lang="en">Projects</span></a>
             <a href="#awards"><span class="zh">荣誉与奖励</span><span class="en" lang="en">Honors &amp; awards</span></a>
@@ -87,6 +74,8 @@
           <img class="landscape" src="assets/west-lake.webp" alt="" width="1774" height="887" fetchpriority="high"
                sizes="(max-width: 760px) 100vw, (max-width: 1200px) 800px, (max-width: 1620px) 64vw, 1036px"
                data-light="assets/lake-860.webp 860w, assets/lake-1220.webp 1220w, assets/west-lake.webp 1774w"
+               data-dawn="assets/lake-dawn-860.webp 860w, assets/lake-dawn-1220.webp 1220w, assets/lake-dawn-1774.webp 1774w"
+               data-dusk="assets/lake-dusk-860.webp 860w, assets/lake-dusk-1220.webp 1220w, assets/lake-dusk-1774.webp 1774w"
                data-dark="assets/lake-night-860.webp 860w, assets/lake-night-1220.webp 1220w, assets/lake-night-1774.webp 1774w">
         </template>
         <script>
@@ -94,12 +83,16 @@
           (() => {
             const slot = document.currentScript.previousElementSibling;
             const image = slot.content.querySelector('img');
-            image.srcset = image.dataset[document.documentElement.dataset.theme || 'light'];
+            image.srcset = image.dataset[document.documentElement.dataset.scene || 'light'];
             slot.replaceWith(image);
           })();
         </script>
         <noscript><img class="landscape" src="assets/west-lake.webp" alt="" width="1774" height="887"></noscript>
       </div>
+      <button class="lake-clock" type="button" aria-haspopup="dialog" aria-controls="lake-panel" hidden>
+        <svg class="icon i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span class="zh">杭州西湖</span><span class="en" lang="en">West Lake</span><span class="scene-time"></span>
+        <span class="scene-name"></span><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
     </section>
 
     <section id="papers" class="publications" aria-labelledby="pub-heading">
@@ -165,6 +158,125 @@
     </section>
 
     <div class="wrap experience">
+      <section id="timeline" class="journey" aria-labelledby="timeline-heading">
+        <div class="journey-head">
+          <h2 id="timeline-heading"><span class="zh">成长时间轴</span><span class="en" lang="en">Milestones</span></h2>
+          <div class="journey-controls" hidden>
+            <span class="journey-count" aria-hidden="true"></span>
+            <button type="button" class="round previous" aria-label="上一个节点" data-label="Previous milestone"><svg class="icon i-next" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <button type="button" class="round forward" aria-label="下一个节点" data-label="Next milestone"><svg class="icon i-next" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="journey-rail" role="tablist" aria-label="选择成长节点" data-label="Select a milestone" hidden>
+          <button type="button" role="tab" id="tab-medal" aria-controls="story-medal">
+            <time datetime="2021">2021</time><span class="station"></span>
+            <span class="stop-label"><span class="zh">数学竞赛</span><span class="en" lang="en">Math olympiad</span></span>
+          </button>
+          <button type="button" role="tab" id="tab-campus" aria-controls="story-campus">
+            <time datetime="2022-09">2022.09</time><span class="station"></span>
+            <span class="stop-label"><span class="zh">进入浙大</span><span class="en" lang="en">Joining ZJU</span></span>
+          </button>
+          <button type="button" role="tab" id="tab-pitch" aria-controls="story-pitch">
+            <time datetime="2024-11">2024.11</time><span class="station"></span>
+            <span class="stop-label"><span class="zh">机器人足球</span><span class="en" lang="en">Robot soccer</span></span>
+          </button>
+          <button type="button" role="tab" id="tab-car" aria-controls="story-car">
+            <time datetime="2025-05">2025.05</time><span class="station"></span>
+            <span class="stop-label"><span class="zh">智能车</span><span class="en" lang="en">Smart car</span></span>
+          </button>
+          <button type="button" role="tab" id="tab-graduate" aria-controls="story-graduate">
+            <time datetime="2026-06">2026.06</time><span class="station"></span>
+            <span class="stop-label"><span class="zh">本科毕业</span><span class="en" lang="en">Graduation</span></span>
+          </button>
+          <button type="button" role="tab" id="tab-control" aria-controls="story-control">
+            <time datetime="2026-09">2026.09</time><span class="station"></span>
+            <span class="stop-label"><span class="zh">开始读博</span><span class="en" lang="en">PhD studies</span></span>
+          </button>
+          <button type="button" role="tab" id="tab-social" aria-controls="story-social">
+            <time datetime="2026-10">2026.10</time><span class="station"></span>
+            <span class="stop-label"><span class="zh">PsycheMME</span><span class="en" lang="en">PsycheMME</span></span>
+          </button>
+          <button type="button" role="tab" id="tab-motion" aria-controls="story-motion">
+            <time datetime="2026-12">2026.12</time><span class="station"></span>
+            <span class="stop-label"><span class="zh">PVBench</span><span class="en" lang="en">PVBench</span></span>
+          </button>
+        </div>
+        <div class="journey-pages">
+          <div class="milestone" id="story-medal">
+            <div class="milestone-content">
+              <time datetime="2021"><span class="zh">2021 年</span><span class="en" lang="en">2021</span></time>
+              <h3><span class="zh">从数学竞赛起步</span><span class="en" lang="en">A start in mathematics</span></h3>
+              <p><span class="zh">在进入大学前，我获得了 2021 年中国数学奥林匹克（CMO）铜牌。</span><span class="en" lang="en">Before university, I won a bronze medal at the 2021 Chinese Mathematical Olympiad (CMO).</span></p>
+              <a href="#awards"><span class="zh">查看荣誉与奖励</span><span class="en" lang="en">Honors & awards</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+            <svg class="story-art art-medal" viewBox="0 0 286 164" aria-hidden="true"><path d="M94 23h39l31 46-25 16Z" class="fill"/><path d="m143 38 11-15h39l-42 61-18-13Z" class="solid"/><circle cx="143" cy="102" r="44" class="gold"/><circle cx="143" cy="102" r="35"/><path d="m143 80 7 13 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2Z" class="gold-star"/><path d="M77 78h11m-6-6v12m113 35h13m-7-6v12M73 135l14-14m108-49 10-10"/></svg>
+          </div>
+          <div class="milestone" id="story-campus">
+            <div class="milestone-content">
+              <time datetime="2022-09"><span class="zh">2022 年 9 月</span><span class="en" lang="en">September 2022</span></time>
+              <h3><span class="zh">在浙江大学学习自动化</span><span class="en" lang="en">Studying automation at Zhejiang University</span></h3>
+              <p><span class="zh">我进入电气工程学院读本科，主修自动化。本科期间还辅修了竺可桢学院工程教育高级班（ACEE）。</span><span class="en" lang="en">I joined the College of Electrical Engineering to study automation, with a minor in Advanced Engineering Education (ACEE) at Chu Kochen Honors College.</span></p>
+              <a href="#education"><span class="zh">查看教育背景</span><span class="en" lang="en">Education</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+            <svg class="story-art art-campus" viewBox="0 0 286 164" aria-hidden="true"><path d="M44 136h196M55 127h174M68 118h148M70 77h144v41H70z" class="fill"/><path d="m49 62 93-40 93 40zm0 0v12h186V62M90 77v40m35-40v40m34-40v40m35-40v40M66 77v40M218 77v40" /><circle cx="142" cy="47" r="8"/><path d="M55 74h174M75 76h10v42H75zm34 0h10v42h-10zm56 0h10v42h-10zm34 0h10v42h-10z" class="solid"/></svg>
+          </div>
+          <div class="milestone" id="story-pitch">
+            <div class="milestone-content">
+              <time datetime="2024-11"><span class="zh">2024 年 11 月</span><span class="en" lang="en">November 2024</span></time>
+              <h3><span class="zh">教机器人把握射门时机</span><span class="en" lang="en">Teaching robots when to shoot</span></h3>
+              <p><span class="zh">加入浙江大学 ZJUNlict 机器人足球队后，我在软件组负责自主射门项目，在仿真环境里训练机器人选择起脚时机。</span><span class="en" lang="en">I joined ZJUNlict, Zhejiang University’s robot soccer team. I led the autonomous shooting project and trained robots in simulation to decide when to shoot.</span></p>
+              <a href="#projects"><span class="zh">查看项目经历</span><span class="en" lang="en">Projects</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+            <svg class="story-art art-pitch" viewBox="0 0 286 164" aria-hidden="true"><rect x="48" y="19" width="190" height="126" rx="8" class="fill"/><path d="M143 20v124M48 47h35v69H48m190 0h-35V47h35M48 66h13v32H48m190 0h-13V66h13"/><circle cx="143" cy="82" r="21"/><path class="dashed" d="M83 98Q113 33 160 61t70 8"/><g class="solid"><circle cx="83" cy="98" r="10"/><circle cx="125" cy="51" r="8"/><circle cx="164" cy="101" r="8"/></g><path d="m215 64 15 5-8 11"/></svg>
+          </div>
+          <div class="milestone" id="story-car">
+            <div class="milestone-content">
+              <time datetime="2025-05"><span class="zh">2025 年 5 月</span><span class="en" lang="en">May 2025</span></time>
+              <h3><span class="zh">让小车看清赛道</span><span class="en" lang="en">Helping a car read the track</span></h3>
+              <p><span class="zh">在全国大学生智能汽车竞赛中，我负责图像处理和运动控制。三轮全向小车每秒处理 30 帧图像，沿赛道行驶并定向推箱。</span><span class="en" lang="en">For the national intelligent car competition, I worked on vision and motion control. Our car processed 30 frames per second to follow the track and push boxes to target locations.</span></p>
+              <a href="#projects"><span class="zh">查看项目经历</span><span class="en" lang="en">Projects</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+            <svg class="story-art art-car" viewBox="0 0 286 164" aria-hidden="true"><path class="dashed" d="M52 123c-10-78 42-139 95-75s106-5 94-35M83 144c-10-60 17-101 48-57s107 50 125-2"/><path d="M74 142C60 15 126 81 127 73c40 59 131 24 120-35" opacity=".4"/><g transform="translate(132 78) rotate(34)"><rect x="-28" y="-44" width="56" height="88" rx="17" class="fill"/><path d="M-20-17q20-12 40 0l-5 15h-30zm2 40h36l-4-10h-28Z" class="solid"/><path d="M-31-26v16m62-16v16M-31 17v12m62-12v12M-17-36h6m22 0h6"/></g></svg>
+          </div>
+          <div class="milestone" id="story-graduate">
+            <div class="milestone-content">
+              <time datetime="2026-06"><span class="zh">2026 年 6 月</span><span class="en" lang="en">June 2026</span></time>
+              <h3><span class="zh">完成自动化本科学业</span><span class="en" lang="en">Completing my degree in automation</span></h3>
+              <p><span class="zh">本科主修加权绩点为 4.88 / 5.00，专业排名 1 / 56。获评浙江省优秀毕业生、浙江大学优秀毕业生。</span><span class="en" lang="en">I graduated with a major GPA of 4.88 out of 5.00, ranking first among 56 students. I was named an Outstanding Graduate of both Zhejiang Province and Zhejiang University.</span></p>
+              <a href="#education"><span class="zh">查看教育背景</span><span class="en" lang="en">Education</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+            <svg class="story-art art-graduate" viewBox="0 0 286 164" aria-hidden="true"><path d="M85 75v36q58 40 116 0V75" class="fill"/><path d="m38 67 105-42 105 42-105 42Z" class="solid"/><path d="M46 70v52m-6 10 6-10 6 10" /><path d="M142 69 98 87" stroke="#d8f8ef"/><path d="M111 141h64"/></svg>
+          </div>
+          <div class="milestone" id="story-control">
+            <div class="milestone-content">
+              <time datetime="2026-09"><span class="zh">2026 年 9 月</span><span class="en" lang="en">September 2026</span></time>
+              <h3><span class="zh">在控制学院开始直博</span><span class="en" lang="en">Starting my PhD at Zhejiang University</span></h3>
+              <p><span class="zh">我进入浙江大学控制科学与工程学院，研究兴趣集中在计算机视觉、具身智能与 Physical AI。</span><span class="en" lang="en">I started a direct-entry PhD at the College of Control Science and Engineering. My interests include computer vision, embodied intelligence and Physical AI.</span></p>
+              <a href="#education"><span class="zh">查看教育背景</span><span class="en" lang="en">Education</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+            <svg class="story-art art-control" viewBox="0 0 286 164" aria-hidden="true"><circle cx="138" cy="81" r="61" class="fill"/><ellipse cx="138" cy="81" rx="33" ry="61" transform="rotate(33 138 81)"/><ellipse cx="138" cy="81" rx="33" ry="61" transform="rotate(-33 138 81)"/><path d="M42 82h196M138 12v139" class="dashed"/><circle cx="138" cy="81" r="9" class="solid"/><circle cx="103" cy="40" r="7" class="solid"/><circle cx="200" cy="80" r="6" class="solid"/></svg>
+          </div>
+          <div class="milestone" id="story-social">
+            <div class="milestone-content">
+              <time datetime="2026-10"><span class="zh">2026 年 10 月</span><span class="en" lang="en">October 2026</span></time>
+              <h3><span class="zh">从视频中理解人的需求</span><span class="en" lang="en">Understanding people through video</span></h3>
+              <p><span class="zh">我作为合作作者参与了 PsycheMME。我们用 630 段视频和 1,000 个问题，考察模型能否理解人的需求和回应时机。论文已投稿 ACL Rolling Review。</span><span class="en" lang="en">As a co-author of PsycheMME, I worked on evaluating whether models can infer people’s needs and when to respond. We submitted the paper to ACL Rolling Review.</span></p>
+              <a href="#psychemme"><span class="zh">查看论文</span><span class="en" lang="en">Publication</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+            <svg class="story-art art-social" viewBox="0 0 286 164" aria-hidden="true"><path d="M70 31h92a16 16 0 0 1 16 16v35a16 16 0 0 1-16 16h-55l-21 19V98H70a16 16 0 0 1-16-16V47a16 16 0 0 1 16-16Z" class="fill"/><path class="solid" d="M138 62h77a14 14 0 0 1 14 14v32a14 14 0 0 1-14 14h-9v17l-21-17h-47a14 14 0 0 1-14-14V76a14 14 0 0 1 14-14Z"/><path d="M78 65h23m-11-11v22"/><g stroke="#fff"><path d="M151 92h1m22 0h1m22 0h1" stroke-width="7"/></g></svg>
+          </div>
+          <div class="milestone" id="story-motion">
+            <div class="milestone-content">
+              <time datetime="2026-12"><span class="zh">2026 年 12 月</span><span class="en" lang="en">December 2026</span></time>
+              <h3><span class="zh">PVBench 获 ICLR 2027 录用</span><span class="en" lang="en">PVBench accepted at ICLR 2027</span></h3>
+              <p><span class="zh">我以第一作者身份完成了 PVBench。我们测量物体的姿态、运动轨迹和动量变化，判断生成视频中的运动是否符合物理规律。</span><span class="en" lang="en">I am the first author of PVBench. We measure object poses, trajectories and changes in momentum to test whether motion in generated videos obeys the laws of physics.</span></p>
+              <a href="#pvbench"><span class="zh">查看论文</span><span class="en" lang="en">Publication</span><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+            <svg class="story-art art-motion" viewBox="0 0 286 164" aria-hidden="true"><path d="M35 135h210M44 135V24" opacity=".45"/><path d="M49 116Q137-41 239 115" class="dashed"/><g class="fill"><circle cx="49" cy="116" r="10"/><circle cx="93" cy="58" r="10"/><circle cx="189" cy="57" r="10"/><circle cx="239" cy="115" r="10"/></g><circle cx="140" cy="37" r="14" class="solid"/><path d="M140 55v80M93 71v64m96-64v64" class="dashed" opacity=".5"/></svg>
+          </div>
+        </div>
+      </section>
+
       <section class="chapter" id="education" aria-labelledby="education-heading">
         <h2 id="education-heading"><span class="zh">教育背景</span><span class="en" lang="en">Education</span></h2>
         <div class="entries">
@@ -252,7 +364,39 @@
     </div>
   </main>
 
-  <dialog aria-labelledby="popup-title">
+  <dialog id="lake-panel" aria-labelledby="lake-title">
+    <div class="dialog-head">
+      <h2 id="lake-title"><span class="zh">西湖的一天</span><span class="en" lang="en">A day at West Lake</span></h2>
+      <button class="lake-close round" type="button" aria-label="关闭" data-label="Close" autofocus><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="local-time">
+      <div><span class="zh">杭州时间</span><span class="en" lang="en">Hangzhou</span> <strong id="hz-time"></strong></div>
+      <div><svg class="icon i-rise" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 3-3 3 3M12 2v6m-7 2-2-2m18 0-2 2M3 16H1m22 0h-2M6 16a6 6 0 0 1 12 0M2 20h20"/></svg><span class="zh">日出</span><span class="en" lang="en">Sunrise</span> <span id="sunrise"></span></div>
+      <div><svg class="icon i-set" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 3 3 3-3M12 2v6m-7 2-2-2m18 0-2 2M3 16H1m22 0h-2M6 16a6 6 0 0 1 12 0M2 20h20"/></svg><span class="zh">日落</span><span class="en" lang="en">Sunset</span> <span id="sunset"></span></div>
+    </div>
+    <div class="scene-options">
+      <button class="scene-option" data-phase="dawn" type="button">
+        <img data-src="assets/scene-dawn.webp" width="344" height="172" alt="">
+        <span class="scene-title"><span class="zh">晨曦</span><span class="en" lang="en">Dawn</span></span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <button class="scene-option" data-phase="light" type="button">
+        <img data-src="assets/scene-light.webp" width="344" height="172" alt="">
+        <span class="scene-title"><span class="zh">白昼</span><span class="en" lang="en">Day</span></span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <button class="scene-option" data-phase="dusk" type="button">
+        <img data-src="assets/scene-dusk.webp" width="344" height="172" alt="">
+        <span class="scene-title"><span class="zh">黄昏</span><span class="en" lang="en">Dusk</span></span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+      <button class="scene-option" data-phase="dark" type="button">
+        <img data-src="assets/scene-dark.webp" width="344" height="172" alt="">
+        <span class="scene-title"><span class="zh">夜色</span><span class="en" lang="en">Night</span></span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+      </button>
+    </div>
+    <button type="button" class="use-clock" data-phase="auto"><svg class="icon i-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><span class="zh">跟随杭州时间</span><span class="en" lang="en">Follow Hangzhou time</span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+    <p class="lake-help"><span class="zh">日出和日落按西湖的位置估算，四幅画随太阳高度自动切换。</span><span class="en" lang="en">The four views change with the sun’s elevation. Sunrise and sunset are estimated for West Lake.</span></p>
+  </dialog>
+
+  <dialog id="paper-panel" aria-labelledby="popup-title">
     <div class="dialog-head">
       <h2 id="popup-title"></h2>
       <button class="close round" type="button" aria-label="关闭" data-label="Close" autofocus><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
