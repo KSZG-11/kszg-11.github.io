@@ -25,6 +25,7 @@
   const codes = new Map(layout.map((char, index) => [codeOf(char), index]));
   const contacts = new Map();
   const voices = new Map();
+  const pcmTails = new Map();
   bed.tabIndex = -1;
   let keys = [];
   let octave = 4;
@@ -42,6 +43,7 @@
     mute.setAttribute('aria-pressed', String(off));
     volume.setAttribute('aria-valuetext', value + '%');
     const level = off ? 0 : .87 * (value / 100) ** 1.2;
+    if (off) for (const stop of pcmTails.values()) stop();
     if (context) output.gain.setTargetAtTime(level, context.currentTime, .014);
     for (const voice of voices.values()) {
       if (voice.note) {
@@ -95,6 +97,7 @@
   // These files load only when this fallback is needed, on a key press.
   function playPCM(index, midi, velocity) {
     const [key, center] = midi < 60 ? ['c3', 48] : midi < 82 ? ['a4', 69] : ['e6', 88];
+    pcmTails.get(index)?.();
     const note = new Audio('assets/key-' + key + '.wav');
     note.preservesPitch = false;
     if ('webkitPreservesPitch' in note) note.webkitPreservesPitch = false;
@@ -187,14 +190,22 @@
       if (fast) {
         note.pause();
       } else {
+        // On a cold cache the visitor can release before a sample has arrived.
+        // Fade only after sound starts. Cancel stale taps, blur and retriggers.
         let steps = 9;
+        const until = performance.now() + 2500;
+        const stop = () => {
+          clearInterval(fade);
+          note.pause();
+          pcmTails.delete(index);
+        };
         const fade = setInterval(() => {
+          if (note.ended || note.error || performance.now() > until) return stop();
+          if (note.currentTime < .04) return;
           note.volume *= .65;
-          if (--steps <= 0 || note.ended || note.paused) {
-            clearInterval(fade);
-            note.pause();
-          }
+          if (--steps <= 0) stop();
         }, 16);
+        pcmTails.set(index, stop);
       }
       return;
     }
@@ -248,6 +259,7 @@
   function silence() {
     space = false;
     contacts.clear();
+    for (const stop of pcmTails.values()) stop();
     for (const index of voices.keys()) damp(index, true);
     paint();
   }
