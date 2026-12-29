@@ -73,11 +73,27 @@ window.WestLake = (() => {
     try { stored = localStorage.getItem(key); } catch { stored = fallbackMode; }
     return linked() || (modes.includes(stored) ? stored : 'auto');
   }
+  const seasons = ['spring', 'summer', 'autumn', 'winter'];
+  const skies = ['clear', 'cloudy', 'rain', 'fog', 'snow'];
+  function selection(name, options) {
+    const value = new URLSearchParams(location.search).get(name);
+    return options.includes(value) ? value : 'auto';
+  }
+  function artwork(state) {
+    return [860, 1220, 1774].map(w =>
+      'assets/seasons/' + state.season + '-' + state.scene + '-' + w + '.webp ' + w + 'w'
+    ).join(', ');
+  }
   function state(now = Date.now(), setting = mode()) {
     const today = read(now);
     let scene = setting === 'auto' ? today.phase : setting;
     if (setting === 'system') scene = system.matches ? 'dark' : 'light';
-    return {...today, mode: setting, scene, theme: ['dark', 'dusk'].includes(scene) ? 'dark' : 'light'};
+    const month = new Date(now + offset * 60000).getUTCMonth() + 1;
+    const seasonMode = selection('season', seasons);
+    const season = seasonMode === 'auto' ? seasons[Math.floor(((month + 9) % 12) / 3)] : seasonMode;
+    const weather = selection('weather', skies);
+    return {...today, mode: setting, scene, season, seasonMode, weather,
+      theme: ['dark', 'dusk'].includes(scene) ? 'dark' : 'light'};
   }
   function save(setting) {
     if (!modes.includes(setting)) return;
@@ -100,5 +116,6 @@ window.WestLake = (() => {
   const initial = state();
   root.dataset.theme = initial.theme;
   root.dataset.scene = initial.scene;
-  return {read, state, clock, linked, save, system, key};
+  root.dataset.season = initial.season;
+  return {read, state, clock, linked, save, system, key, artwork, seasons, skies};
 })();

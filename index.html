@@ -13,11 +13,16 @@
   <meta property="og:image" content="https://kszg-11.github.io/assets/lake-1220.webp">
   <link rel="canonical" href="https://kszg-11.github.io/">
   <link rel="icon" href="assets/swallow.svg" type="image/svg+xml">
-  <script src="daylight.js?v=1"></script>
-  <link rel="stylesheet" href="site.css?v=5">
+  <script src="daylight.js?v=2"></script>
+  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="terminal.css?v=1">
   <link rel="stylesheet" href="journey.css?v=1">
-  <script src="site.js?v=5" defer></script>
+  <script src="site.js?v=6" defer></script>
+  <script src="terminal.js?v=1" defer></script>
+  <link rel="stylesheet" href="lake.css?v=1">
   <script src="journey.js?v=1" defer></script>
+  <script src="lake-drawing.js?v=1" defer></script>
+  <script src="lake.js?v=1" defer></script>
 </head>
 <body id="top" class="academic">
   <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -38,6 +43,7 @@
         </details>
         <a href="life.html" data-local><span class="zh">生活</span><span class="en" lang="en">Life</span></a>
         <a class="language" href="?lang=en" hreflang="en"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="zh" lang="en"><span class="long">English</span><span class="short" aria-label="English">EN</span></span><span class="en" lang="zh-CN">中文</span></a>
+        <button class="console-open" type="button" aria-haspopup="dialog" aria-label="打开个人终端" data-label="Open personal terminal" aria-keyshortcuts="Control+k Meta+k" hidden><svg class="icon i-console" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6.5 9 3 3-3 3M13 15h4"/></svg></button>
         <button class="appearance" type="button" aria-label="切换至深色外观" hidden>
           <svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 13.8A9.6 9.6 0 0 1 10.2 2.5a9.6 9.6 0 1 0 11.3 11.3Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.25 4.25l1.5 1.5m12.5 12.5 1.5 1.5m0-15.5-1.5 1.5m-12.5 12.5-1.5 1.5"/></svg>
         </button>
@@ -70,28 +76,29 @@
         </div>
       </div>
       <div class="scenery">
-        <template>
-          <img class="landscape" src="assets/west-lake.webp" alt="" width="1774" height="887" fetchpriority="high"
-               sizes="(max-width: 760px) 100vw, (max-width: 1200px) 800px, (max-width: 1620px) 64vw, 1036px"
-               data-light="assets/lake-860.webp 860w, assets/lake-1220.webp 1220w, assets/west-lake.webp 1774w"
-               data-dawn="assets/lake-dawn-860.webp 860w, assets/lake-dawn-1220.webp 1220w, assets/lake-dawn-1774.webp 1774w"
-               data-dusk="assets/lake-dusk-860.webp 860w, assets/lake-dusk-1220.webp 1220w, assets/lake-dusk-1774.webp 1774w"
-               data-dark="assets/lake-night-860.webp 860w, assets/lake-night-1220.webp 1220w, assets/lake-night-1774.webp 1774w">
-        </template>
-        <script>
-          // Choose the artwork before inserting the image so only one theme is downloaded.
-          (() => {
-            const slot = document.currentScript.previousElementSibling;
-            const image = slot.content.querySelector('img');
-            image.srcset = image.dataset[document.documentElement.dataset.scene || 'light'];
-            slot.replaceWith(image);
-          })();
-        </script>
-        <noscript><img class="landscape" src="assets/west-lake.webp" alt="" width="1774" height="887"></noscript>
+        <div class="landscape" id="lake">
+          <template>
+            <img class="lake-art" src="assets/west-lake.webp" alt="" width="1774" height="887" fetchpriority="high"
+                 sizes="(max-width: 760px) 100vw, (max-width: 1200px) 800px, (max-width: 1620px) 64vw, 1036px">
+          </template>
+          <script>
+            (() => {
+              const slot = document.currentScript.previousElementSibling;
+              const image = slot.content.querySelector('img');
+              if (window.WestLake) image.srcset = WestLake.artwork(WestLake.state());
+              slot.replaceWith(image);
+            })();
+          </script>
+          <noscript><img class="lake-art" src="assets/west-lake.webp" alt=""></noscript>
+          <canvas id="water" aria-hidden="true"></canvas>
+          <button class="lake-target skip-stone" type="button" aria-label="轻点湖面，泛起涟漪" data-label="Send ripples across the lake" hidden></button>
+          <button class="lake-target swallows" type="button" aria-label="让燕子飞起来" data-label="Send the swallows flying" hidden></button>
+          <button class="lake-target skiff" type="button" aria-label="让游船启航" data-label="Set the boat in motion" hidden></button>
+        </div>
       </div>
       <button class="lake-clock" type="button" aria-haspopup="dialog" aria-controls="lake-panel" hidden>
         <svg class="icon i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span class="zh">杭州西湖</span><span class="en" lang="en">West Lake</span><span class="scene-time"></span>
-        <span class="scene-name"></span><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span class="scene-name"></span><span class="sky-label" hidden></span><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
     </section>
 
@@ -301,6 +308,7 @@
             <p class="date">2024.11 – 2025.11</p>
             <h3><span class="zh">浙江大学 ZJUNlict 机器人足球队</span><span class="en" lang="en">ZJUNlict · Robot soccer at Zhejiang University</span></h3>
             <p><span class="zh">我在软件组负责自主射门项目，在仿真中训练机器人选择射门时机，也参与了点球和任意球的攻防战术设计。</span><span class="en" lang="en">I led the software team’s autonomous shooting project. I trained robots in simulation to decide when to shoot and worked on tactics for penalties and free kicks.</span></p>
+            <a class="pitch-link" href="life.html#soccer" data-local><span class="zh">试试射门战术板</span><span class="en" lang="en">Try the tactics board</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </article>
           <article>
             <p class="date">2025.06 – 2025.08</p>
@@ -366,7 +374,7 @@
 
   <dialog id="lake-panel" aria-labelledby="lake-title">
     <div class="dialog-head">
-      <h2 id="lake-title"><span class="zh">西湖的一天</span><span class="en" lang="en">A day at West Lake</span></h2>
+      <h2 id="lake-title"><span class="zh">西湖四时</span><span class="en" lang="en">West Lake</span></h2>
       <button class="lake-close round" type="button" aria-label="关闭" data-label="Close" autofocus><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
     <div class="local-time">
@@ -392,8 +400,34 @@
         <span class="scene-title"><span class="zh">夜色</span><span class="en" lang="en">Night</span></span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
       </button>
     </div>
-    <button type="button" class="use-clock" data-phase="auto"><svg class="icon i-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><span class="zh">跟随杭州时间</span><span class="en" lang="en">Follow Hangzhou time</span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
-    <p class="lake-help"><span class="zh">日出和日落按西湖的位置估算，四幅画随太阳高度自动切换。</span><span class="en" lang="en">The four views change with the sun’s elevation. Sunrise and sunset are estimated for West Lake.</span></p>
+    <div class="lake-settings">
+      <h3><span class="zh">季节</span><span class="en" lang="en">Season</span></h3>
+      <div class="lake-pills" role="group" aria-label="选择季节" data-label="Select season">
+        <button type="button" data-season="auto"><span class="zh">自动</span><span class="en" lang="en">Auto</span></button>
+        <button type="button" data-season="spring"><span class="zh">春</span><span class="en" lang="en">Spring</span></button>
+        <button type="button" data-season="summer"><span class="zh">夏</span><span class="en" lang="en">Summer</span></button>
+        <button type="button" data-season="autumn"><span class="zh">秋</span><span class="en" lang="en">Autumn</span></button>
+        <button type="button" data-season="winter"><span class="zh">冬</span><span class="en" lang="en">Winter</span></button>
+      </div>
+      <div class="weather-heading">
+        <h3><span class="zh">天气</span><span class="en" lang="en">Weather</span></h3>
+        <span id="weather-observation" role="status"></span>
+      </div>
+      <div class="lake-pills weather-pills" role="group" aria-label="选择天气" data-label="Select weather">
+        <button type="button" data-weather="auto"><svg class="icon i-clock" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span class="zh">实况</span><span class="en" lang="en">Live</span></button>
+        <button type="button" data-weather="clear"><svg class="icon i-clear" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.25 4.25l1.5 1.5m12.5 12.5 1.5 1.5m0-15.5-1.5 1.5M5.75 18.25l-1.5 1.5"/></svg><span class="zh">晴</span><span class="en" lang="en">Clear</span></button>
+        <button type="button" data-weather="cloudy"><svg class="icon i-cloudy" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.9-9.92 6.5 6.5 0 0 1 12.5 1.6A4.2 4.2 0 1 1 18 18H7"/></svg><span class="zh">云</span><span class="en" lang="en">Cloud</span></button>
+        <button type="button" data-weather="rain"><svg class="icon i-rain" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 14a4.5 4.5 0 0 1 .3-9 6.3 6.3 0 0 1 11.6 1A4 4 0 1 1 18 14H6Zm2 3-1 3m5-3-1 5m5-5-1 3"/></svg><span class="zh">雨</span><span class="en" lang="en">Rain</span></button>
+        <button type="button" data-weather="fog"><svg class="icon i-fog" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M2 10h13m3 0h4M5 14h17M2 18h6m4 0h6"/></svg><span class="zh">雾</span><span class="en" lang="en">Mist</span></button>
+        <button type="button" data-weather="snow"><svg class="icon i-snow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20m-3-18 3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17 21 7M3 11l4-2-1-4m12 14-1-4 4-2M3 13l4 2-1 4M18 5l-1 4 4 2"/></svg><span class="zh">雪</span><span class="en" lang="en">Snow</span></button>
+      </div>
+      <div class="lake-source">
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer"><span class="zh">天气数据</span><span class="en" lang="en">Weather by</span> Open-Meteo ↗</a>
+        <button id="lake-motion" type="button" aria-pressed="true"><span class="zh">动态效果</span><span class="en" lang="en">Motion</span><i></i></button>
+      </div>
+    </div>
+    <button type="button" class="use-clock" data-phase="auto"><svg class="icon i-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><span class="zh">跟随杭州时间与天气</span><span class="en" lang="en">Follow Hangzhou time and weather</span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+    <p class="lake-help"><span class="zh">日出、日落按西湖位置估算。试试轻点燕子、游船和水面。</span><span class="en" lang="en">Sun times are estimated for West Lake. Tap the birds, boat or water.</span></p>
   </dialog>
 
   <dialog id="paper-panel" aria-labelledby="popup-title">
@@ -435,9 +469,25 @@
 }</template>
   </dialog>
 
+  <dialog id="terminal" aria-labelledby="console-title">
+    <div class="console-bar">
+      <svg class="icon i-console" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6.5 9 3 3-3 3M13 15h4"/></svg><h2 id="console-title"><span class="zh">个人终端</span><span class="en" lang="en">Personal terminal</span></h2>
+      <kbd class="key-combo">Ctrl K</kbd>
+      <button type="button" class="round console-close" aria-label="关闭终端" data-label="Close terminal"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="console-out" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <form class="console-entry" autocomplete="off">
+      <span aria-hidden="true">kaiwei <b>~</b> $</span>
+      <input id="command" aria-label="输入站内命令" data-label="Enter a site command" maxlength="80" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" autofocus>
+      <button type="submit" aria-label="运行" data-label="Run"><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <div class="console-suggest" role="group" aria-label="可选命令" data-label="Suggestions"></div>
+  </dialog>
+
   <footer>
     <div class="wrap foot">
       <small>© 2026 Kaiwei Chen</small>
+      <button class="console-link" type="button" aria-haspopup="dialog" hidden><svg class="icon i-console" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6.5 9 3 3-3 3M13 15h4"/></svg><span class="zh">终端</span><span class="en" lang="en">Terminal</span><kbd class="key-combo">Ctrl K</kbd></button>
       <a class="other-page" data-local href="life.html"><span class="zh">研究之外</span><span class="en" lang="en">Life outside research</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span><svg class="icon i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
     </div>

@@ -27,11 +27,12 @@
     if (!clockButton) return;
     const state = lake.state();
     const current = lake.clock(state.minute);
-    const realTime = state.mode === 'auto';
-    const title = text(...names[state.scene]);
+    const realTime = state.mode === 'auto' && state.seasonMode === 'auto' && state.weather === 'auto';
+    const seasons = {spring: ['春','Spring'], summer: ['夏','Summer'], autumn: ['秋','Autumn'], winter: ['冬','Winter']};
+    const title = text(seasons[state.season][0] + ' · ' + names[state.scene][0], seasons[state.season][1] + ' · ' + names[state.scene][1]);
     $('.scene-time').textContent = realTime ? current : text('预览','Preview');
     $('.scene-name').textContent = title;
-    clockButton.title = text('切换西湖时段','Change the West Lake scene');
+    clockButton.title = text('选择季节、时段与天气','Choose a season, time and weather');
     clockButton.setAttribute('aria-label', text(
       '杭州西湖 ' + current + '，' + (realTime ? '实时' : '预览') + title + '。切换时段',
       'West Lake, Hangzhou, ' + current + '. ' + title + (realTime ? ', live.' : ' preview.') + ' Change scene'
@@ -40,21 +41,29 @@
     $('#sunrise').textContent = lake.clock(state.sunrise);
     $('#sunset').textContent = lake.clock(state.sunset);
     for (const button of all('[data-phase]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.phase === state.mode));
+      const phase = button.dataset.phase;
+      button.setAttribute('aria-pressed', String(phase === 'auto' ? realTime : state.scene === phase));
+      const preview = button.querySelector('img');
+      if (preview && lakePanel.open) {
+        const path = 'assets/seasons/' + state.season + '-' + phase + '-344.webp';
+        if (preview.getAttribute('src') !== path) preview.src = path;
+      }
     }
   }
 
   function applyAppearance(animate = false) {
     const state = lake.state();
-    const variant = isLife ? state.theme : state.scene;
+    const source = isLife ? scene.dataset[state.theme] : lake.artwork(state);
     function paint() {
       root.dataset.theme = state.theme;
       root.dataset.scene = state.scene;
-      if (scene.srcset !== scene.dataset[variant]) scene.srcset = scene.dataset[variant];
+      root.dataset.season = state.season;
+      if (scene.srcset !== source) scene.srcset = source;
+      document.dispatchEvent(new CustomEvent('lakechange', {detail:state}));
       $('meta[name="theme-color"]').content = state.theme === 'dark' ? '#0b1014' : '#ffffff';
       updateThemeLabel();
     }
-    if (animate && root.dataset.scene !== state.scene && document.startViewTransition &&
+    if (animate && (root.dataset.scene !== state.scene || root.dataset.season !== state.season) && document.startViewTransition &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.startViewTransition(async () => {
         paint();
@@ -81,6 +90,7 @@
     applyAppearance();
     refreshClock();
     document.addEventListener('visibilitychange', refreshClock);
+    document.addEventListener('viewchange', () => { setLanguageLinks(); applyAppearance(true); });
     window.addEventListener('pageshow', refreshClock);
     window.addEventListener('pagehide', () => clearTimeout(clockTimer));
     window.addEventListener('storage', e => { if (e.key === lake.key || !e.key) refreshClock(); });
@@ -92,9 +102,8 @@
     if (!lakePanel?.showModal) return;
     clockButton.hidden = false;
     clockButton.addEventListener('click', () => {
-      for (const img of all('.scene-option img:not([src])')) img.src = img.dataset.src;
-      updateThemeLabel();
       lakePanel.showModal();
+      updateThemeLabel();
     });
     $('.lake-close').addEventListener('click', () => lakePanel.close());
     lakePanel.addEventListener('click', event => {
@@ -106,13 +115,22 @@
       option.addEventListener('click', () => {
         lakePanel.close();
         const chosen = option.dataset.phase;
-        if (chosen === 'auto' || location.protocol === 'file:') {
-          setView(chosen);
+        if (chosen === 'auto') {
+          const url = new URL(location.href);
+          for (const key of ['theme', 'season', 'weather']) url.searchParams.delete(key);
+          if (location.protocol === 'file:' && location.search !== url.search) {
+            lake.save('auto');
+            location.assign(url);
+            return;
+          }
+          history.replaceState(null, '', url);
+          setView('auto');
           return;
         }
         // A preview is shareable and never changes the saved preference.
         const url = new URL(location.href);
         url.searchParams.set('theme', chosen);
+        if (location.protocol === 'file:') { location.assign(url); return; }
         history.replaceState(null, '', url);
         setLanguageLinks();
         applyAppearance(true);
@@ -126,10 +144,14 @@
     language.href = target.href;
     language.hreflang = text('en', 'zh');
     for (const link of all('[data-local]')) {
-      const path = link.getAttribute('href').split('?')[0];
+      const dest = new URL(link.href);
       const query = new URLSearchParams({lang: text('zh', 'en')});
       if (linkedTheme()) query.set('theme', linkedTheme());
-      link.setAttribute('href', path + '?' + query);
+      const current = lake.state();
+      if (current.seasonMode !== 'auto') query.set('season', current.seasonMode);
+      if (current.weather !== 'auto') query.set('weather', current.weather);
+      dest.search = query;
+      link.href = dest.href;
     }
   }
 
@@ -236,16 +258,20 @@
     }
     function change(topic) {
       select(topic);
-      if (topic === 'piano') requestAnimationFrame(() => {
+      history.replaceState(null, '', '#' + topic);
+      setLanguageLinks();
+      document.dispatchEvent(new CustomEvent('explore', {detail:topic}));
+      if (topic === 'piano' || topic === 'guitar') requestAnimationFrame(() => {
         const instrument = $('#instrument');
         if (instrument && !instrument.hidden && instrument.getBoundingClientRect().bottom > innerHeight - 20) {
           instrument.scrollIntoView({block: 'center'});
         }
       });
-      history.replaceState(null, '', '#' + topic);
-      setLanguageLinks();
     }
-    for (const control of [...links, ...points, ...all('.play-link')]) {
+    document.addEventListener('choose-interest', e => {
+      if (links.some(a => a.dataset.pick === e.detail)) change(e.detail);
+    });
+    for (const control of [...links, ...points, ...all('.play-link, .open-camera')]) {
       control.addEventListener('click', e => {
         if (!plainClick(e)) return;
         e.preventDefault();
@@ -274,7 +300,11 @@
       language.addEventListener('click', align);
     }
     window.addEventListener('hashchange', () => {
-      if (notes.some(p => p.id === location.hash.slice(1))) select(location.hash.slice(1));
+      const next = location.hash.slice(1);
+      if (notes.some(p => p.id === next)) {
+        select(next);
+        document.dispatchEvent(new CustomEvent('explore', {detail:next}));
+      }
     });
   }
 

@@ -1,0 +1,272 @@
+/* The paint, active controls and weather all share an artboard. */
+#lake {
+  overflow: hidden;
+}
+#lake .lake-art,
+#water {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: inherit;
+}
+#water {
+  pointer-events: none;
+}
+#lake:is([data-sky='overcast'], [data-sky='rain'], [data-sky='storm']) .lake-art {
+  filter: saturate(0.76) brightness(0.87);
+}
+#lake[data-sky='cloudy'] .lake-art {
+  filter: saturate(0.94);
+}
+#lake[data-sky='fog'] .lake-art {
+  filter: saturate(0.68);
+}
+.lake-target {
+  position: absolute;
+  border-radius: 44%;
+  touch-action: manipulation;
+}
+.skiff {
+  left: 61.5%;
+  top: 62.5%;
+  width: 21%;
+  height: 16%;
+  transform: translate(-50%, -50%);
+  min-height: 38px;
+}
+.swallows {
+  left: 28%;
+  top: 6%;
+  width: 22%;
+  height: 22%;
+}
+.skip-stone {
+  top: 55%;
+  bottom: 6%;
+  left: 8%;
+  right: 12%;
+  border-radius: 40%;
+}
+.lake-target:focus-visible {
+  outline: 2px dashed var(--ink);
+  outline-offset: -2px;
+  background: #58c8b52e;
+}
+.lake-clock {
+  font-size: 0.825rem;
+  min-height: 42px;
+}
+.sky-label {
+  padding-left: 8px;
+  border-left: 1px solid #7b999b77;
+}
+#lake-panel {
+  width: min(520px, 94vw);
+}
+#lake-panel .scene-options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+#lake-panel .scene-option {
+  aspect-ratio: 1.35;
+  border-radius: 12px;
+}
+#lake-panel .scene-title {
+  left: 10px;
+  bottom: 6px;
+  font-size: 0.87rem;
+}
+#lake-panel .scene-option .i-check {
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+}
+#lake-panel .use-clock {
+  margin: 12px 0;
+}
+#lake-panel .lake-help {
+  font-size: 0.8rem;
+}
+.lake-settings h3 {
+  margin-block: 16px 8px;
+  font-size: 0.99rem;
+}
+.lake-pills {
+  display: flex;
+  padding: 4px;
+  gap: 3px;
+  border-radius: 15px;
+  background: var(--control);
+}
+.lake-pills button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 40px;
+  padding: 5px 1px;
+  flex: 1;
+  border-radius: 11px;
+  font-size: 0.88rem;
+}
+.lake-pills [aria-pressed='true'] {
+  background: var(--selector);
+  box-shadow: 0 2px 4px #141e2b18;
+  font-weight: 600;
+  color: var(--accent);
+}
+.weather-pills button {
+  font-size: 0.8rem;
+}
+.weather-pills .icon {
+  width: 20px;
+  height: 20px;
+}
+.weather-heading,
+.lake-source,
+#lake-motion {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#weather-observation {
+  font-size: 0.825rem;
+  color: var(--muted);
+}
+.lake-source {
+  font-size: 0.815rem;
+  align-items: center;
+  padding-top: 8px;
+  color: var(--muted);
+}
+.lake-source a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#lake-motion {
+  align-items: center;
+  min-height: 36px;
+}
+#lake-motion i {
+  background: #788690;
+  width: 32px;
+  height: 20px;
+  border-radius: 18px;
+  padding: 3px;
+}
+#lake-motion i::after {
+  content: '';
+  background: white;
+  box-shadow: 0 1px 3px #0003;
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transition: transform 0.22s;
+}
+#lake-motion[aria-pressed='true'] i {
+  background: var(--fill);
+}
+#lake-motion[aria-pressed='true'] i::after {
+  transform: translateX(12px);
+}
+@media (max-width: 760px) {
+  #lake {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 2;
+  }
+  .lake-clock {
+    font-size: 0.78rem;
+    min-height: 37px;
+    bottom: 10px;
+  }
+}
+@media (max-width: 570px) {
+  #lake-panel .scene-option {
+    aspect-ratio: 0.94;
+  }
+  #lake-panel .scene-title {
+    left: 7px;
+    bottom: 6px;
+    font-size: 0.81rem;
+  }
+  #lake-panel .scene-options {
+    gap: 6px;
+  }
+  #lake-panel .scene-option .i-check {
+    width: 14px;
+    height: 14px;
+    padding: 2px;
+  }
+  .lake-pills button {
+    font-size: 0.78rem;
+  }
+  .weather-pills button {
+    font-size: 0.74rem;
+  }
+  .weather-pills {
+    gap: 0;
+  }
+  .lake-clock {
+    min-height: 32px;
+    bottom: 6px;
+    padding-inline: 9px;
+    font-size: 0.735rem;
+    gap: 5px;
+  }
+  .scene-name::before {
+    margin-right: 5px;
+  }
+  .sky-label {
+    padding-left: 5px;
+  }
+  .lake-settings h3 {
+    margin-top: 12px;
+  }
+  .lake-source {
+    gap: 3px;
+  }
+}
+@media (max-width: 390px) {
+  .lake-clock .i-pin {
+    display: none;
+  }
+  #lake-panel {
+    padding: 14px;
+  }
+  .lake-pills button {
+    font-size: 0.735rem;
+  }
+  .weather-pills button {
+    font-size: 0.685rem;
+  }
+}
+@media print {
+  .lake-clock,
+  #water,
+  .lake-target {
+    display: none;
+  }
+}
+
+@media (max-width: 430px), (min-width: 761px) and (max-width: 1050px) {
+  html[lang='en'] .lake-clock > .en,
+  html[lang='en'] .lake-clock .i-pin {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .lake-clock {
+    max-width: 94%;
+    min-height: 30px;
+    font-size: 0.705rem;
+  }
+}

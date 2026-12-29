@@ -13,11 +13,16 @@
   <meta property="og:image" content="https://kszg-11.github.io/assets/studio-1400.webp">
   <link rel="canonical" href="https://kszg-11.github.io/life.html">
   <link rel="icon" href="assets/swallow.svg" type="image/svg+xml">
-  <script src="daylight.js?v=1"></script>
-  <link rel="stylesheet" href="site.css?v=5">
+  <script src="daylight.js?v=2"></script>
+  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="terminal.css?v=1">
   <link rel="stylesheet" href="piano.css?v=1">
-  <script src="site.js?v=5" defer></script>
-  <script src="piano.js?v=2" defer></script>
+  <script src="site.js?v=6" defer></script>
+  <script src="terminal.js?v=1" defer></script>
+  <link rel="stylesheet" href="studio.css?v=1">
+  <script src="piano.js?v=3" defer></script>
+  <script src="studio.js?v=1" defer></script>
+  <script src="chords.js?v=1" defer></script>
 </head>
 <body id="top" class="life">
   <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -28,6 +33,7 @@
         <a href="index.html" data-local><span class="zh">学术</span><span class="en" lang="en">Research</span></a>
         <a href="#top" aria-current="page"><span class="zh">生活</span><span class="en" lang="en">Life</span></a>
         <a class="language" href="?lang=en" hreflang="en"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span class="zh" lang="en"><span class="long">English</span><span class="short" aria-label="English">EN</span></span><span class="en" lang="zh-CN">中文</span></a>
+        <button class="console-open" type="button" aria-haspopup="dialog" aria-label="打开个人终端" data-label="Open personal terminal" aria-keyshortcuts="Control+k Meta+k" hidden><svg class="icon i-console" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6.5 9 3 3-3 3M13 15h4"/></svg></button>
         <button class="appearance" type="button" aria-label="切换至深色外观" hidden>
           <svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 13.8A9.6 9.6 0 0 1 10.2 2.5a9.6 9.6 0 1 0 11.3 11.3Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.25 4.25l1.5 1.5m12.5 12.5 1.5 1.5m0-15.5-1.5 1.5m-12.5 12.5-1.5 1.5"/></svg>
         </button>
@@ -61,16 +67,16 @@
         <span class="point-label"><span class="zh">弹奏钢琴</span><span class="en" lang="en">Play piano</span></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8Z" stroke-width="1" fill="currentColor"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
       </button>
       <button class="point" data-pick="camera" type="button" style="--x:42.3%;--y:60.5%" hidden>
-        <span class="point-label"><span class="zh">摄影</span><span class="en" lang="en">Photography</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+        <span class="point-label"><span class="zh">虚拟相机</span><span class="en" lang="en">Virtual camera</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
       </button>
       <button class="point" data-pick="guitar" type="button" style="--x:64.8%;--y:53%" hidden>
-        <span class="point-label"><span class="zh">吉他</span><span class="en" lang="en">Guitar</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+        <span class="point-label"><span class="zh">吉他指板</span><span class="en" lang="en">Guitar fingerboard</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
       </button>
       <button class="point" data-pick="pong" type="button" style="--x:61%;--y:88%" hidden>
-        <span class="point-label"><span class="zh">乒乓球</span><span class="en" lang="en">Table tennis</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+        <span class="point-label"><span class="zh">乒乓球对战</span><span class="en" lang="en">Table tennis</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
       </button>
       <button class="point" data-pick="soccer" type="button" style="--x:79%;--y:73%" hidden>
-        <span class="point-label"><span class="zh">足球</span><span class="en" lang="en">Football</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+        <span class="point-label"><span class="zh">机器人足球战术板</span><span class="en" lang="en">Robot soccer board</span></span><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></svg><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
       </button>
     </div>
     <div class="choices" role="group" aria-label="兴趣爱好" data-label="Interests">
@@ -108,6 +114,7 @@
               <span class="touch-help"><span class="zh">轻触或滑动琴键，多指可同时演奏。</span><span class="en" lang="en">Tap or slide over the keys. Use multiple fingers for chords.</span></span>
               <span class="notes-readout" dir="ltr"></span>
             </div>
+            <div id="fretboard"></div>
             <p class="audio-notice" role="status" hidden><span class="zh">暂时无法播放声音，请用支持网页音频的浏览器重新打开。</span><span class="en" lang="en">Audio is unavailable. Please open this page in a browser with Web Audio support.</span></p>
           </div>
         </div>
@@ -115,27 +122,49 @@
       </section>
       <section id="camera">
         <h2><span class="zh">摄影</span><span class="en" lang="en">Photography</span></h2>
+        <div id="camera-mount" class="activity-mount"></div>
+        <a class="open-camera" data-pick="camera" href="#camera"><svg class="icon i-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span class="zh">打开虚拟相机</span><span class="en" lang="en">Open virtual camera</span></a>
         <p><span class="zh">我喜欢用相机记录日常。往旁边挪两步，或者等一束光落下来，熟悉的地方也会露出新的一面。</span><span class="en" lang="en">I like photographing everyday life. A couple of steps to the side, or a moment spent waiting for the light to shift, can make a familiar place look new.</span></p>
       </section>
       <section id="guitar">
         <h2><span class="zh">吉他</span><span class="en" lang="en">Guitar</span></h2>
+        <div id="guitar-mount" class="activity-mount"></div>
         <p><span class="zh">同一个和弦，轻轻扫过六根弦，再一根一根拨出来，听起来是两种心情。</span><span class="en" lang="en">The same chord can carry two different moods on a guitar. Try brushing across all six strings, then picking them one by one.</span></p>
       </section>
       <section id="pong">
         <h2><span class="zh">乒乓球</span><span class="en" lang="en">Table tennis</span></h2>
+        <div id="pong-mount" class="activity-mount"></div>
         <p><span class="zh">一张球台，两个人，来回不过一瞬间。拍面稍微偏一点，球的旋转和落点就会变。</span><span class="en" lang="en">In table tennis, the ball crosses the table in an instant. A tiny change in the angle of the paddle can change the spin and where the ball lands.</span></p>
       </section>
       <section id="soccer">
         <h2><span class="zh">足球</span><span class="en" lang="en">Football</span></h2>
+        <div id="soccer-mount" class="activity-mount"></div>
         <p><span class="zh">我喜欢踢足球，也在浙大 ZJUNlict 机器人足球队做过自主射门。自己踢球时凭直觉选择的起脚时机，换成机器人，就成了一个有趣的控制问题。</span><span class="en" lang="en">I play football and worked on autonomous shooting with ZJUNlict, Zhejiang University’s robot soccer team. On the pitch, I can choose when to shoot by instinct. For a robot, that moment is an interesting control problem.</span></p>
       </section>
     </div>
   </main>
 
+  <dialog id="activity-stage" aria-label="放大互动区" data-label="Enlarged activity"></dialog>
   <dialog id="piano-stage" aria-label="钢琴演奏" data-label="Piano studio"></dialog>
+  <dialog id="terminal" aria-labelledby="console-title">
+    <div class="console-bar">
+      <svg class="icon i-console" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6.5 9 3 3-3 3M13 15h4"/></svg><h2 id="console-title"><span class="zh">个人终端</span><span class="en" lang="en">Personal terminal</span></h2>
+      <kbd class="key-combo">Ctrl K</kbd>
+      <button type="button" class="round console-close" aria-label="关闭终端" data-label="Close terminal"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="console-out" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <form class="console-entry" autocomplete="off">
+      <span aria-hidden="true">kaiwei <b>~</b> $</span>
+      <input id="command" aria-label="输入站内命令" data-label="Enter a site command" maxlength="80" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" autofocus>
+      <button type="submit" aria-label="运行" data-label="Run"><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <div class="console-suggest" role="group" aria-label="可选命令" data-label="Suggestions"></div>
+  </dialog>
+
   <footer>
     <div class="wrap foot">
       <small>© 2026 Kaiwei Chen</small>
+      <button class="console-link" type="button" aria-haspopup="dialog" hidden><svg class="icon i-console" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6.5 9 3 3-3 3M13 15h4"/></svg><span class="zh">终端</span><span class="en" lang="en">Terminal</span><kbd class="key-combo">Ctrl K</kbd></button>
       <a class="other-page" data-local href="index.html"><span class="zh">学术主页</span><span class="en" lang="en">Research</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span><svg class="icon i-top" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
     </div>

@@ -12,7 +12,9 @@
   const display = panel.querySelector('.notes-readout');
   const notice = panel.querySelector('.audio-notice');
   const stage = document.querySelector('#piano-stage');
-  const mount = document.querySelector('#piano-mount');
+  const pianoMount = document.querySelector('#piano-mount');
+  const guitarMount = document.querySelector('#guitar-mount');
+  let mount = pianoMount;
   const expand = panel.querySelector('.focus-keyboard');
   const shrink = panel.querySelector('.exit-keyboard');
   const down = panel.querySelector('[data-shift="-1"]');
@@ -25,6 +27,7 @@
   const codes = new Map(layout.map((char, index) => [codeOf(char), index]));
   const contacts = new Map();
   const voices = new Map();
+  const plucks = new Set();
   const pcmTails = new Map();
   bed.tabIndex = -1;
   let keys = [];
@@ -225,6 +228,11 @@
     });
     sustain.setAttribute('aria-pressed', String(latched || space));
     display.textContent = names.slice(0, 5).join(' · ') + (names.length > 5 ? ' +' + (names.length - 5) : '');
+    const sounding = new Set([...active, ...voices.keys()].filter(i => i >= 0 && i < keys.length));
+    const base = 12 * (octave + 1);
+    panel.dispatchEvent(new CustomEvent('notes', {
+      detail: {base, midi: [...sounding].map(i => base + i).sort((a,b) => a-b)}
+    }));
   }
 
   function pedal() {
@@ -256,8 +264,54 @@
     paint();
   }
 
+  // Damped string synthesis. The visitor can pluck a string or sound one isolated voicing.
+  function pluck(midi, level) {
+    if (!window.AudioContext && !window.webkitAudioContext) {
+      const index = -midi;
+      damp(index,true);
+      playPCM(index, midi, level);
+      return;
+    }
+    const ctx = audio();
+    const hz = 440 * 2 ** ((midi - 69) / 12);
+    const period = ctx.sampleRate / hz - .5;
+    const delay = Math.floor(period), fraction = period - delay;
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 3.4), ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let last = 0;
+    // Fractional-delay waveguide with an averaged, slightly lossy reflection.
+    for (let n = 0; n < data.length; n++) {
+      if (n < delay) data[n] = (Math.random() * 2 - 1) * .8;
+      else {
+        const sample = data[n-delay] * (1-fraction) + (data[n-delay-1] || 0) * fraction;
+        data[n] = (sample + last) * .497;
+        last = sample;
+      }
+    }
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain(), body = ctx.createBiquadFilter(), bass = ctx.createBiquadFilter();
+    source.buffer = buffer;
+    body.type = 'lowpass'; body.frequency.value = Math.min(5400, 1300 + 5 * hz);
+    bass.type = 'highpass'; bass.frequency.value = 65;
+    gain.gain.setValueAtTime(0,ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(.46 * level,ctx.currentTime+.004);
+    gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+3.4);
+    source.connect(bass).connect(body).connect(gain).connect(mix);
+    source.onended = () => { plucks.delete(source); gain.disconnect(); };
+    plucks.add(source);
+    source.start();
+  }
+  panel.addEventListener('pluck', event => {
+    if (!enabled) return;
+    const notes = event.detail;
+    try {
+      for (const midi of notes) pluck(midi, notes.length === 1 ? .92 : .56);
+    } catch { notice.hidden = false; }
+  });
+
   function silence() {
     space = false;
+    for (const node of plucks) node.stop();
     contacts.clear();
     for (const stop of pcmTails.values()) stop();
     for (const index of voices.keys()) damp(index, true);
@@ -360,7 +414,7 @@
   document.addEventListener('keydown', event => {
     if (!enabled || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
     const target = event.target;
-    if (target.matches('textarea,select,[contenteditable="true"]')) return;
+    if (target.matches('textarea,select,input:not([type="range"]),[contenteditable="true"]') || document.querySelector('#terminal[open]')) return;
     const bounds = panel.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
     const i = codes.get(event.code);
@@ -394,6 +448,7 @@
     if (event.code === 'Space' && space) { space = false; pedal(); }
     release(event.code);
   });
+  document.addEventListener('studio-interrupt', silence);
   window.addEventListener('blur', silence);
   document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
   window.addEventListener('pagehide', silence);
@@ -426,7 +481,11 @@
     if (enabled) expand.focus({preventScroll:true});
   });
   function setActive(topic) {
-    enabled = topic === 'piano';
+    silence();
+    enabled = topic === 'piano' || topic === 'guitar';
+    mount = topic === 'guitar' ? guitarMount : pianoMount;
+    if (!stage.open && mount !== panel.parentElement) mount.append(panel);
+    panel.classList.toggle('guitar-first',topic==='guitar');
     if (!enabled) {
       closeStage();
       latched = false;
@@ -436,6 +495,6 @@
   }
   build();
   setVolume();
-  setActive(document.getElementById('piano').hidden ? '' : 'piano');
+  setActive(document.querySelector('.notes section:not([hidden])')?.id);
   document.addEventListener('interestchange', event => setActive(event.detail));
 })();
