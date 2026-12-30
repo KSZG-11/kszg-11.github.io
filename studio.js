@@ -39,7 +39,7 @@
         file,
         new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          script.src = file + '.js?v=1';
+          script.src = file + '.js?v=' + (file === 'activities/soccer' ? 2 : 1);
           script.onload = resolve;
           script.onerror = () => {
             scripts.delete(file);

@@ -519,6 +519,52 @@
 }
 
 /* Robot soccer */
+.studio-soccer [data-defense] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: 10px;
+  min-height: 40px;
+  white-space: nowrap;
+  font-size: 0.885rem;
+  font-weight: 500;
+}
+[data-defense] i {
+  display: block;
+  width: 38px;
+  height: 23px;
+  border-radius: 20px;
+  padding: 3px;
+  background: var(--muted);
+  transition: background-color .16s ease;
+}
+[data-defense] i::after {
+  content: '';
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #06232640;
+  transition: transform .16s ease;
+}
+[data-defense][aria-checked='true'] i {
+  background: var(--fill);
+}
+[data-defense][aria-checked='true'] i::after {
+  transform: translateX(15px);
+}
+.shot-controls kbd {
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 0 6px;
+  margin-left: 3px;
+  border: 1px solid #ffffff80;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
 .pitch-surface {
   position: relative;
   isolation: isolate;
@@ -544,9 +590,15 @@
 .robot-handle.moving {
   cursor: grabbing;
 }
-.robot-handle:is(:focus-visible, .moving, :hover) {
-  outline: 2px solid white;
-  outline-offset: 2px;
+.robot-handle:hover {
+  outline: 1px solid #ffffffa8;
+}
+.robot-handle[aria-pressed='true'] {
+  outline: none;
+}
+.robot-handle:focus-visible {
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #ffffff30;
 }
 .pitch-legend {
   position: absolute;
@@ -609,7 +661,7 @@
   color: var(--accent);
   font-size: 0.94rem;
 }
-@container (max-width:720px) {
+@container (max-width:760px) {
   .analyses > div {
     flex-direction: column;
     gap: 3px;
@@ -643,7 +695,28 @@
     height: 7px;
   }
 }
+@media (pointer: coarse) {
+  .shot-controls kbd,
+  .soccer-keys { display: none; }
+}
+@container (max-width:630px) {
+  .studio-soccer .studio-top .toolbar {
+    order: 3;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .studio-soccer [data-defense] {
+    margin-right: auto;
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+  .studio-soccer .studio-top {
+    row-gap: 2px;
+    padding-block: 6px;
+  }
+}
 @container (max-width:480px) {
+  .shot-controls kbd { display: none; }
   .studio-soccer .toolbar {
     gap: 3px;
   }
@@ -667,15 +740,15 @@
     width: 29px;
   }
 }
-@container (max-width:360px) {
-  .studio-soccer .studio-top .toolbar {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
+@container (max-width:335px) {
+  .studio-soccer .toolbar {
+    flex-wrap: wrap;
   }
-  .studio-soccer .studio-top {
-    gap: 2px;
-    padding-block: 6px;
+  .studio-soccer .player-count {
+    gap: 0;
+  }
+  .studio-soccer [data-defense] {
+    font-size: 0.765rem;
   }
 }
 
