@@ -39,7 +39,7 @@
         file,
         new Promise((resolve, reject) => {
           const script = document.createElement('script');
-          script.src = file + '.js?v=' + (file === 'activities/soccer' ? 2 : 1);
+          script.src = file + '.js?v=' + (file === 'activities/soccer' ? 3 : 1);
           script.onload = resolve;
           script.onerror = () => {
             scripts.delete(file);
@@ -122,7 +122,7 @@
     active = '';
     requestId++;
   }
-  async function show(id, scroll) {
+  async function show(id, instant = false) {
     if (!Object.hasOwn(titles, id)) return;
     if (active !== id) deactivate();
     const current = ++requestId;
@@ -140,7 +140,7 @@
           const retry = document.createElement('button');
           retry.className = 'studio-action';
           retry.textContent = t('重新加载', 'Try again');
-          retry.onclick = () => show(id, true);
+          retry.onclick = () => show(id);
           slot.replaceChildren(retry);
         }
         return;
@@ -150,15 +150,18 @@
     const entry = entries.get(id);
     entry.instance.active(true);
     if (id === 'camera') document.querySelector('.open-camera').hidden = true;
-    requestAnimationFrame(() => {
+    function reveal() {
       if (current !== requestId) return;
       entry.instance.resize?.();
-      if (scroll) {
-        const r = entry.container.getBoundingClientRect();
-        if (r.bottom > innerHeight - 10 || r.top < 65)
-          entry.container.scrollIntoView({ block: r.height < innerHeight - 90 ? 'center' : 'start' });
-      }
-    });
+      const r = entry.container.getBoundingClientRect();
+      if (r.bottom > innerHeight - 10 || r.top < 65)
+        entry.container.scrollIntoView({
+          block: r.height < innerHeight - 90 ? 'center' : 'start',
+          behavior: instant ? 'instant' : 'auto',
+        });
+    }
+    if (instant) reveal();
+    else requestAnimationFrame(reveal);
   }
   stage.addEventListener('close', () => {
     if (!expanded) return;
@@ -186,7 +189,7 @@
   document.addEventListener('interestchange', (e) => {
     if (active !== e.detail) deactivate();
   });
-  document.addEventListener('explore', (e) => show(e.detail, true));
+  document.addEventListener('explore', (e) => show(e.detail));
   document.addEventListener('studio-interrupt', () => entries.get(active)?.instance.pause?.());
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) entries.get(active)?.instance.pause?.();
@@ -196,5 +199,5 @@
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) entries.get(active)?.instance.active(true);
   });
-  show(location.hash.slice(1), true);
+  show(location.hash.slice(1), location.hash === '#soccer');
 })();

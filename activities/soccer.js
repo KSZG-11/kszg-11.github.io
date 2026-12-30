@@ -132,6 +132,7 @@
       finished = null,
       active = false,
       visible = true,
+      ownsKeys = false,
       raf = 0,
       previousTime = 0,
       holdFrom = 0,
@@ -422,7 +423,11 @@
       raf = 0;
       let dt = clamp((now - previousTime) / 1000, 0, 0.08);
       previousTime = now;
-      if (!dt) return run();
+      // The callback timestamp may predate a key press in the same frame.
+      if (!dt) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       let changed = false;
       if (keys.size && now > holdFrom && !shot) {
         let x = 0, y = 0;
@@ -546,13 +551,27 @@
     function inView() {
       const rect = surface.getBoundingClientRect();
       const shown = Math.min(rect.bottom, innerHeight) - Math.max(0, rect.top);
-      return shown >= Math.min(rect.height, innerHeight) / 2;
+      return rect.height > 0 && shown >= Math.min(rect.height, innerHeight) / 2;
     }
-    // Keep game keys scoped to the board. Toolbar buttons reached by Tab
-    // retain their normal Space/Enter activation.
-    box.addEventListener('keydown', (e) => {
-      if (!active || !visible || e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey)
-        return;
+    // A late native #soccer jump can drop focus back onto <body>. Reclaim
+    // it only if the user hasn't clicked or tabbed out of the board.
+    function trackFocus(e) {
+      ownsKeys = box.contains(e.target);
+    }
+    document.addEventListener('pointerdown', trackFocus, true);
+    document.addEventListener('focusin', trackFocus);
+    function lostToAnchor() {
+      return active && ownsKeys && location.hash === '#soccer' &&
+        document.activeElement === document.body && !document.querySelector('dialog[open]');
+    }
+    window.addEventListener('pageshow', () => {
+      if (lostToAnchor()) focusRobot();
+    });
+
+    // Toolbar buttons reached by Tab retain their normal Space/Enter activation.
+    document.addEventListener('keydown', (e) => {
+      if (!active || e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!box.contains(e.target) && !(e.target === document.body && lostToAnchor())) return;
       if (e.target.closest('input, textarea, select, [contenteditable]')) return;
       const direction = directions[e.key];
       const space = e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar';
@@ -563,11 +582,11 @@
       if ((space && e.target.closest('button:not(.robot-handle)')) || !inView()) return;
       e.preventDefault();
       if (shot || e.repeat) return;
+      if (!pieces.contains(e.target)) focusRobot();
       if (space) {
         shoot();
         return;
       }
-      if (!pieces.contains(e.target)) focusRobot();
       if (selected && auto) setDefense(false);
       fast = e.shiftKey;
       if (!keys.size) holdFrom = performance.now() + 120;
